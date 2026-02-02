@@ -1,0 +1,3 @@
+{"timestamp":"2026-01-13 12:32:26.000000","level":"INFO","message":"Начало безопасной миграции базы данных","context":[],"user_id":null,"ip":"unknown","request_uri":"cli","request_method":"CLI","memory_usage":"0.49MB","peak_memory":"0.57MB"}
+{"timestamp":"2026-01-13 12:38:15.000000","level":"INFO","message":"Тестовое сообщение логирования ошибок","context":[],"user_id":null,"ip":"unknown","request_uri":"cli","request_method":"CLI","memory_usage":"0.48MB","peak_memory":"0.55MB"}
+{"timestamp":"2026-01-13 12:38:15.000000","level":"WARNING","message":"Тестовое предупреждение","context":[],"user_id":null,"ip":"unknown","request_uri":"cli","request_method":"CLI","memory_usage":"0.48MB","peak_memory":"0.55MB"}
