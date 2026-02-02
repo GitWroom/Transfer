@@ -1,0 +1,273 @@
+/**
+ * Enhanced Animations and Hover Effects
+ * Production-ready smooth interactions
+ */
+
+/* Enhanced Card Animations */
+.card {
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary-color);
+    transform: translateX(-100%);
+    transition: transform var(--transition-slow);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.card:hover::before {
+    transform: translateX(0);
+}
+
+/* Enhanced Button Animations with Ripple */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-base);
+    transform: scale(1);
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width var(--transition-slow), height var(--transition-slow);
+}
+
+.btn:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-md);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Table Row Animations */
+.table tbody tr {
+    transition: all var(--transition-base);
+    position: relative;
+}
+
+.table tbody tr::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--primary-color);
+    transform: scaleY(0);
+    transition: transform var(--transition-base);
+}
+
+.table tbody tr:hover {
+    background-color: var(--bg-secondary);
+    transform: translateX(4px);
+}
+
+.table tbody tr:hover::before {
+    transform: scaleY(1);
+}
+
+/* Icon Hover Animations */
+.fa-icon {
+    transition: all var(--transition-base);
+    display: inline-block;
+}
+
+.fa-icon:hover {
+    transform: scale(1.1) rotate(5deg);
+    color: var(--primary-color);
+}
+
+/* Badge Hover Effects */
+.badge {
+    transition: all var(--transition-base);
+    cursor: pointer;
+}
+
+.badge:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+/* Navigation Link Animations */
+.nav-link {
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transition: width var(--transition-slow);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Loading Skeleton Animation */
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--bg-tertiary) 25%,
+        var(--bg-secondary) 50%,
+        var(--bg-tertiary) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-loading var(--transition-slow) infinite;
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Toast Notification Animations */
+.toast {
+    animation: slideInFromRight var(--transition-base) ease-out;
+    transform-origin: right center;
+}
+
+@keyframes slideInFromRight {
+    from {
+        transform: translateX(100%) scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.toast.hide {
+    animation: slideOutToRight var(--transition-base) ease-in;
+}
+
+@keyframes slideOutToRight {
+    from {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%) scale(0.9);
+        opacity: 0;
+    }
+}
+
+/* Modal Entrance Animation */
+.modal-overlay {
+    backdrop-filter: blur(4px);
+    transition: all var(--transition-base);
+}
+
+.modal-content {
+    animation: modalSlideUp var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalSlideUp {
+    from {
+        transform: translateY(50px) scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* KPI Card Animations */
+.kpi-card {
+    transition: all var(--transition-slow);
+    will-change: transform;
+}
+
+.kpi-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: var(--shadow-xl);
+}
+
+.kpi-card-icon {
+    transition: all var(--transition-slow);
+}
+
+.kpi-card:hover .kpi-card-icon {
+    transform: scale(1.15) rotate(8deg);
+    filter: brightness(1.2);
+}
+
+/* Smooth Page Transitions */
+.page-transition {
+    transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.page-transition-enter {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.page-transition-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Focus Ring Animation */
+.focus-ring {
+    transition: box-shadow var(--transition-fast);
+}
+
+.focus-ring:focus {
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+    outline: none;
+}
+
+/* Dropdown Menu Animations */
+.dropdown-menu {
+    animation: dropdownFadeIn var(--transition-base) ease-out;
+    transform-origin: top;
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scaleY(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+    }
+}
