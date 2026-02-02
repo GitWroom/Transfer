@@ -1,0 +1,61 @@
+[33mcommit c824a3b6dc424a7e7e2160db25121404db32fafd[m[33m ([m[1;34mgrafted[m[33m, [m[1;36mHEAD[m[33m -> [m[1;32mhotfix-kpi-cards-direct-main[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m
+Author: wrooooom <gooslymarketing@gmail.com>
+Date:   Wed Jan 21 17:40:35 2026 +0300
+
+    Merge pull request #35 from wrooooom/fix-kpi-cards-style-modules
+    
+    fix-kpi-cards-style-modules
+
+ .dockerignore                                      |   13 [32m+[m
+ .env.local                                         |    7 [32m+[m
+ .gitignore                                         |   48 [32m+[m
+ API.md                                             |  443 [32m++[m
+ AUDIT_COMPLETION_REPORT.md                         |  578 [32m++[m
+ CHANGELOG.md                                       |  565 [32m++[m
+ DATABASE_SETUP_COMPLETE.md                         |  124 [32m+[m
+ DOCUMENTATION.md                                   |  222 [32m+[m
+ Dockerfile                                         |   63 [32m+[m
+ EXTENDED_DATABASE_INIT.md                          |  128 [32m+[m
+ INSTALLATION.md                                    |  539 [32m++[m
+ INTEGRATIONS.md                                    |  721 [32m++[m
+ MODAL_WINDOWS_IMPLEMENTATION.md                    |  217 [32m+[m
+ PRODUCTION_CHECKLIST.md                            |  273 [32m+[m
+ QUICKSTART_STAGE5.md                               |  286 [32m+[m
+ README.md                                          |  348 [32m+[m
+ README_AUDIT.md                                    |  479 [32m++[m
+ README_LOCAL_SETUP.md                              |  115 [32m+[m
+ STAGE3_IMPLEMENTATION.md                           |  367 [32m+[m
+ STAGE4_SUMMARY.md                                  |  564 [32m++[m
+ STAGE5_CHECKLIST.md                                |  283 [32m+[m
+ STAGE5_SUMMARY.md                                  |  369 [32m+[m
+ SYSTEM_AUDIT_REPORT.md                             |  546 [32m++[m
+ THEME_HOTFIX_COMPLETE.md                           |   58 [32m+[m
+ add-company.php                                    |  176 [32m+[m
+ add-driver.php                                     |  189 [32m+[m
+ add-test-applications.php                          |  158 [32m+[m
+ add-vehicle.php                                    |  192 [32m+[m
+ add_utf8_headers.php                               |   61 [32m+[m
+ analytics.php                                      |  343 [32m+[m
+ api/activities.php                                 |   13 [32m+[m
+ api/analytics.php                                  |  243 [32m+[m
+ api/applications.php                               |  141 [32m+[m
+ api/applications/assign-driver.php                 |  114 [32m+[m
+ api/applications_old.php                           |  398 [32m+[m
+ api/auth.php                                       |  134 [32m+[m
+ api/companies.php                                  |  235 [32m+[m
+ api/drivers.php                                    |  117 [32m+[m
+ api/email.php                                      |  125 [32m+[m
+ api/erp-sync.php                                   |  100 [32m+[m
+ api/export.php                                     |   85 [32m+[m
+ api/filter-applications.php                        |  159 [32m+[m
+ api/notifications.php                              |  353 [32m+[m
+ api/payment-gateway.php                            |  214 [32m+[m
+ api/payments.php                                   |  284 [32m+[m
+ api/push-notifications.php                         |   91 [32m+[m
+ api/sms.php                                        |  126 [32m+[m
+ api/sse.php                                        |  191 [32m+[m
+ api/telegram-webhook.php                           |   32 [32m+[m
+ api/test.php                                       |   20 [32m+[m
+ api/tracking.php                                   |  151 [32m+[m
+ api/users.php                                      |  335 [32m+[m
+ api/vehicles.php                                   |  1

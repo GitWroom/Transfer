@@ -1,0 +1,80 @@
+version: '3.8'
+
+# Docker Compose configuration for CRM.PROFTRANSFER
+# Optimized for local development on AstraLinux 1.7
+
+services:
+  # PHP 8.2 + Apache Application
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: crm-web
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      - DB_HOST=db
+      - DB_USER=crm_user
+      - DB_PASSWORD=crm_password
+      - DB_NAME=crm_proftransfer
+      - APP_ENV=local
+      - DEBUG=true
+      - SKIP_INIT_DB=1
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - crm-network
+    volumes:
+      - .:/var/www/html
+      - ./docker/php-config.ini:/usr/local/etc/php/conf.d/app.ini
+      - ./docker/z-debug.ini:/usr/local/etc/php/conf.d/z-debug.ini
+      - ./docker/apache-config.conf:/etc/apache2/sites-available/000-default.conf
+
+  # MySQL 8.0 Database
+  db:
+    image: mysql:8.0
+    container_name: crm-db
+    restart: always
+    environment:
+      - MYSQL_DATABASE=crm_proftransfer
+      - MYSQL_USER=crm_user
+      - MYSQL_PASSWORD=crm_password
+      - MYSQL_ROOT_PASSWORD=root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "crm_user", "-pcrm_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - crm-network
+
+  # phpMyAdmin Service
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: crm-phpmyadmin
+    restart: always
+    ports:
+      - "8081:80"
+    environment:
+      - PMA_HOST=db
+      - PMA_USER=crm_user
+      - PMA_PASSWORD=crm_password
+      - MYSQL_ROOT_PASSWORD=root
+    depends_on:
+      - db
+    networks:
+      - crm-network
+
+networks:
+  crm-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
