@@ -1,163 +1,165 @@
 <?php
 /**
  * Driver Portal - Header Template
+ * Unified with main CRM header design
  */
 
 // Get driver data from session
 $driverName = $_SESSION['full_name'] ?? 'Водитель';
 $driverId = $_SESSION['driver_id'] ?? 0;
-$theme = $_COOKIE['theme'] ?? 'dark';
+$driverPhoto = $_SESSION['driver_photo'] ?? '';
 ?>
 
 <header class="driver-header" id="driver-header">
     <div class="header-left">
-        <button class="menu-toggle" id="menu-toggle" aria-label="Меню">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <line x1="3" y1="12" x2="21" y2="12"></line>
-                <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
+        <!-- Menu Toggle Button -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Меню навигации">
+            <i class="fas fa-bars"></i>
         </button>
+        
+        <!-- Logo -->
         <div class="header-logo">
-            <span class="logo-icon">🚗</span>
-            <span class="logo-text">ProfTransfer</span>
+            <i class="fas fa-truck"></i>
+            <span class="hide-mobile">CRM ProfTransfer</span>
         </div>
     </div>
 
     <div class="header-center">
         <!-- Quick SOS Button -->
-        <button class="quick-sos-btn" id="quick-sos-btn" title="SOS - Долгое нажатие для экстренного вызова">
-            🆘 SOS
+        <button class="btn btn-danger btn-sm quick-sos-btn" id="quick-sos-btn" title="Экстренный вызов - долгое нажатие">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span class="hide-mobile">SOS</span>
         </button>
     </div>
 
     <div class="header-right">
-        <!-- Theme Toggle -->
-        <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тему">
-            <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: <?php echo $theme === 'dark' ? 'none' : 'block'; ?>">
-                <circle cx="12" cy="12" r="5"></circle>
-                <line x1="12" y1="1" x2="12" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="23"></line>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                <line x1="1" y1="12" x2="3" y2="12"></line>
-                <line x1="21" y1="12" x2="23" y2="12"></line>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-            <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: <?php echo $theme === 'dark' ? 'block' : 'none'; ?>">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-        </button>
-
-        <!-- Notifications Bell -->
-        <a href="?page=notifications" class="notification-btn" title="Уведомления">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-            </svg>
+        <!-- Notifications -->
+        <a href="?page=notifications" class="header-icon-btn" title="Уведомления">
+            <i class="fas fa-bell"></i>
             <span class="notification-badge" id="notification-badge" style="display: none;">0</span>
         </a>
+        
+        <!-- Theme Toggle -->
+        <button class="header-icon-btn theme-toggle" id="theme-toggle" aria-label="Переключить тему">
+            <i class="fas fa-moon" style="display: block;"></i>
+        </button>
 
         <!-- Profile Menu -->
         <div class="profile-menu" id="profile-menu">
             <button class="profile-btn" id="profile-btn" aria-label="Профиль">
-                <div class="profile-avatar-small" id="driver-avatar">
-                    <?php if (!empty($_SESSION['driver_photo'])): ?>
-                        <img src="<?php echo $_SESSION['driver_photo']; ?>" alt="Фото">
+                <div class="profile-avatar-small">
+                    <?php if (!empty($driverPhoto)): ?>
+                        <img src="<?php echo htmlspecialchars($driverPhoto); ?>" alt="Фото профиля">
                     <?php else: ?>
-                        <span>👤</span>
+                        <i class="fas fa-user"></i>
                     <?php endif; ?>
                 </div>
-                <span class="profile-name" id="driver-name"><?php echo htmlspecialchars($driverName); ?></span>
-                <svg class="dropdown-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
+                <span class="profile-name hide-mobile"><?php echo htmlspecialchars($driverName); ?></span>
+                <i class="fas fa-chevron-down"></i>
             </button>
+            
             <div class="profile-dropdown" id="profile-dropdown">
+                <a href="?page=index" class="dropdown-item">
+                    <i class="fas fa-home"></i> Главная
+                </a>
                 <a href="?page=applications" class="dropdown-item">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 3h6a2 2 0 0 1 2 2v16l-5-3-5 3V5a2 2 0 0 1 2-2z"></path>
-                    </svg>
-                    Мои заявки
+                    <i class="fas fa-clipboard-list"></i> Мои заявки
                 </a>
                 <a href="?page=vehicle" class="dropdown-item">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M5 17h14v-5H5v5Z"></path>
-                        <path d="M2 9l10-7 10 7"></path>
-                        <circle cx="7" cy="16" r="2"></circle>
-                        <circle cx="17" cy="16" r="2"></circle>
-                    </svg>
-                    Мой автомобиль
-                </a>
-                <a href="?page=notifications" class="dropdown-item">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-                    </svg>
-                    Мои уведомления
+                    <i class="fas fa-car"></i> Мой автомобиль
                 </a>
                 <a href="?page=profile" class="dropdown-item">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                    </svg>
-                    Мой профиль
+                    <i class="fas fa-user-circle"></i> Мой профиль
                 </a>
                 <div class="dropdown-divider"></div>
                 <a href="/login.php?logout=1" class="dropdown-item logout">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                        <polyline points="16 17 21 12 16 7"></polyline>
-                        <line x1="21" y1="12" x2="9" y2="12"></line>
-                    </svg>
-                    Выйти
+                    <i class="fas fa-sign-out-alt"></i> Выход
                 </a>
             </div>
         </div>
     </div>
 </header>
 
-<!-- Sidebar Backdrop -->
+<!-- Mobile Sidebar Overlay -->
 <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
 <style>
-/* Driver Header Styles */
+/* ========== Driver Header Styles ========== */
 .driver-header {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     height: var(--header-height-mobile);
-    background: var(--bg-secondary);
+    background: var(--bg-header);
     border-bottom: 1px solid var(--border-color);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 var(--spacing);
+    padding: 0 max(12px, env(safe-area-inset-left)) 0 max(12px, env(safe-area-inset-left));
     z-index: var(--z-sticky);
-    transition: all var(--transition-base);
+    gap: 12px;
 }
 
-.header-left {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing);
-}
-
-.header-center {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-sm);
-}
-
+.header-left,
+.header-center,
 .header-right {
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
+    gap: 12px;
+}
+
+.header-left {
+    flex-shrink: 0;
+}
+
+.header-center {
+    flex: 1;
+    justify-content: center;
+}
+
+.header-right {
+    flex-shrink: 0;
 }
 
 .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 20px;
+    padding: 8px;
+    border-radius: var(--radius);
+    transition: background-color var(--transition-base);
+}
+
+.menu-toggle:hover {
+    background: var(--hover-bg);
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.header-logo i {
+    font-size: 18px;
+}
+
+.quick-sos-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+    height: 32px;
+    white-space: nowrap;
+}
+
+.header-icon-btn {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -168,36 +170,156 @@ $theme = $_COOKIE['theme'] ?? 'dark';
     color: var(--text-primary);
     cursor: pointer;
     border-radius: var(--radius);
-    transition: all var(--transition-base);
+    font-size: 18px;
+    position: relative;
+    transition: background-color var(--transition-base);
 }
 
-.menu-toggle:hover {
-    background: var(--bg-hover);
+.header-icon-btn:hover {
+    background: var(--hover-bg);
 }
 
-.header-logo {
+.notification-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: var(--danger-color);
+    color: white;
+    font-size: 10px;
+    padding: 2px 4px;
+    border-radius: 10px;
+    min-width: 16px;
+    text-align: center;
+}
+
+.profile-menu {
+    position: relative;
+}
+
+.profile-btn {
     display: flex;
     align-items: center;
     gap: 8px;
-}
-
-.logo-icon {
-    font-size: 24px;
-}
-
-.logo-text {
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-bold);
-    color: var(--text-primary);
-}
-
-.quick-sos-btn {
-    background: var(--danger-color);
-    color: white;
+    background: none;
     border: none;
-    padding: 8px 16px;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 4px;
     border-radius: var(--radius);
-    font-size: var(--font-size-sm);
+    transition: background-color var(--transition-base);
+    font-size: 14px;
+}
+
+.profile-btn:hover {
+    background: var(--hover-bg);
+}
+
+.profile-avatar-small {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.profile-avatar-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-name {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    min-width: 180px;
+    margin-top: 6px;
+    z-index: var(--z-dropdown);
+    display: none;
+    flex-direction: column;
+    box-shadow: var(--shadow-md);
+}
+
+.profile-dropdown.active {
+    display: flex;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 13px;
+    transition: background-color var(--transition-base);
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+}
+
+.dropdown-item:hover {
+    background: var(--hover-bg);
+}
+
+.dropdown-item.logout {
+    color: var(--danger-color);
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 4px 0;
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    top: var(--header-height-mobile);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: calc(var(--z-sticky) - 2);
+}
+
+.sidebar-backdrop.active {
+    display: block;
+}
+
+/* ========== Mobile Responsive ========== */
+@media (max-width: 767px) {
+    .menu-toggle {
+        display: flex;
+    }
+    
+    .hide-mobile {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .show-mobile {
+        display: none;
+    }
+}
+</style>"
     font-weight: var(--font-weight-bold);
     cursor: pointer;
     transition: all var(--transition-base);

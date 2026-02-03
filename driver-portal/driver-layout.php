@@ -81,15 +81,47 @@ $driverId = $_SESSION['driver_id'] ?? 0;
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="description" content="Личный кабинет водителя - управление заявками, профиль, документы">
     <title><?php echo htmlspecialchars($pageTitle); ?> - Личный кабинет водителя</title>
-    <link rel="stylesheet" href="/css/theme.css">
-    <link rel="stylesheet" href="/driver-portal/css/driver-portal.css">
+    
+    <!-- Preload critical resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS - Load in correct order -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/theme.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/css/layout.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/css/modern.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/css/animations.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/css/modals.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/css/responsive.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/css/style.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/driver-portal/css/driver-portal.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/driver-portal/css/driver-portal-responsive.css?v=<?php echo time(); ?>">
+    
+    <!-- Theme Script - Load Early to Prevent Flash -->
+    <script src="/js/theme.js?v=<?php echo time(); ?>"></script>
+    <script src="/driver-portal/js/driver-theme.js?v=<?php echo time(); ?>"></script>
+    
+    <style>
+        /* Safe area for notches/nav bars */
+        body {
+            padding-top: max(0px, env(safe-area-inset-top));
+            padding-bottom: max(0px, env(safe-area-inset-bottom));
+        }
+        
+        /* Prevent horizontal scroll on mobile */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+    </style>
 </head>
-<body>
+<body class="driver-portal-page">
     <!-- Toast Container -->
     <div id="toast-container" class="toast-container"></div>
 

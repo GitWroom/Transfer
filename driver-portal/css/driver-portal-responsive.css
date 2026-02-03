@@ -1,0 +1,427 @@
+/**
+ * Driver Portal - Mobile First Responsive Design
+ * Optimized for all device sizes
+ */
+
+/* ============================================================
+   MOBILE FIRST - Base Styles (< 480px)
+   ============================================================ */
+
+@media (max-width: 479px) {
+    :root {
+        --header-height-mobile: 52px;
+        --content-padding: 12px;
+    }
+    
+    .driver-header {
+        padding: 0 12px;
+        height: var(--header-height-mobile);
+        gap: 8px;
+    }
+    
+    .driver-header .header-logo .logo-text {
+        display: none;
+    }
+    
+    .driver-header .header-logo {
+        gap: 4px;
+    }
+    
+    .driver-header .header-center {
+        flex: 1;
+        justify-content: center;
+    }
+    
+    .quick-sos-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+    
+    .driver-header-right {
+        gap: 8px;
+    }
+    
+    .profile-btn {
+        padding: 4px 8px;
+        gap: 4px;
+    }
+    
+    .profile-name {
+        display: none;
+    }
+    
+    .driver-container {
+        padding-top: var(--header-height-mobile);
+    }
+    
+    .driver-sidebar {
+        top: var(--header-height-mobile);
+        width: 240px;
+    }
+    
+    .driver-main {
+        padding: 12px;
+        margin-top: 0;
+    }
+    
+    /* KPI Grid - Single column on small mobiles */
+    .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .kpi-card {
+        padding: 12px;
+    }
+    
+    /* Cards */
+    .card {
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+    
+    .card-title {
+        font-size: 16px;
+    }
+    
+    /* Buttons */
+    .btn {
+        padding: 10px 16px;
+        font-size: 13px;
+        width: 100%;
+    }
+    
+    .btn-group,
+    .actions-grid {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    /* Forms */
+    .form-group {
+        margin-bottom: 12px;
+    }
+    
+    .form-input,
+    .form-select,
+    .form-textarea {
+        font-size: 16px;
+        padding: 12px;
+        border-radius: 8px;
+    }
+    
+    /* Tables */
+    table {
+        font-size: 13px;
+    }
+    
+    th, td {
+        padding: 8px;
+    }
+    
+    /* Modal */
+    .modal {
+        width: 95vw;
+        max-height: 90vh;
+        margin: auto;
+        border-radius: 12px;
+    }
+    
+    .modal-header {
+        padding: 12px;
+    }
+    
+    .modal-title {
+        font-size: 16px;
+    }
+    
+    .modal-body {
+        padding: 12px;
+        max-height: calc(85vh - 100px);
+        overflow-y: auto;
+    }
+    
+    /* Sidebar Mobile */
+    .driver-sidebar.open {
+        width: 100%;
+        left: 0;
+    }
+    
+    .sidebar-nav {
+        padding: 12px;
+    }
+    
+    /* Typography - Responsive sizes */
+    h1 { font-size: 20px; }
+    h2 { font-size: 18px; }
+    h3 { font-size: 16px; }
+    
+    .page-header {
+        margin-bottom: 16px;
+    }
+    
+    .page-title {
+        font-size: 18px;
+        margin-bottom: 4px;
+    }
+    
+    .page-subtitle {
+        font-size: 13px;
+        margin: 0;
+    }
+}
+
+/* ============================================================
+   SMALL TABLETS - 480px to 767px
+   ============================================================ */
+
+@media (min-width: 480px) and (max-width: 767px) {
+    :root {
+        --header-height-mobile: 56px;
+        --content-padding: 14px;
+    }
+    
+    .driver-header {
+        padding: 0 14px;
+    }
+    
+    .driver-main {
+        padding: 14px;
+    }
+    
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    .btn {
+        padding: 11px 18px;
+        font-size: 14px;
+    }
+    
+    .modal {
+        width: 90vw;
+        max-width: 480px;
+    }
+    
+    .form-input,
+    .form-select,
+    .form-textarea {
+        font-size: 16px;
+    }
+}
+
+/* ============================================================
+   TABLETS - 768px to 1023px
+   ============================================================ */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    :root {
+        --header-height-mobile: 60px;
+        --content-padding: 16px;
+    }
+    
+    .driver-container {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        gap: 0;
+        padding-top: var(--header-height-mobile);
+    }
+    
+    .driver-sidebar {
+        position: relative;
+        top: 0;
+        height: calc(100vh - var(--header-height-mobile));
+        transform: none;
+        border-right: 1px solid var(--border-color);
+    }
+    
+    .driver-main {
+        padding: 16px;
+        overflow-y: auto;
+        max-height: calc(100vh - var(--header-height-mobile));
+    }
+    
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .card {
+        margin-bottom: 16px;
+    }
+    
+    .modal {
+        width: 90vw;
+        max-width: 520px;
+    }
+}
+
+/* ============================================================
+   DESKTOP - 1024px and above
+   ============================================================ */
+
+@media (min-width: 1024px) {
+    :root {
+        --header-height-mobile: 60px;
+        --content-padding: 20px;
+    }
+    
+    .driver-container {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 0;
+        padding-top: var(--header-height-mobile);
+        min-height: 100vh;
+    }
+    
+    .driver-sidebar {
+        position: relative;
+        top: 0;
+        width: 260px;
+        height: calc(100vh - var(--header-height-mobile));
+        transform: none;
+        border-right: 1px solid var(--border-color);
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    
+    .driver-main {
+        padding: 20px;
+        overflow-y: auto;
+        max-height: calc(100vh - var(--header-height-mobile));
+    }
+    
+    .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+    }
+    
+    .actions-grid {
+        display: flex;
+        flex-direction: row;
+        gap: 16px;
+    }
+    
+    .actions-grid .btn {
+        flex: 1;
+        width: auto;
+    }
+    
+    .modal {
+        width: 90vw;
+        max-width: 600px;
+    }
+}
+
+/* ============================================================
+   LANDSCAPE ORIENTATION FIX
+   ============================================================ */
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .driver-header {
+        height: 48px;
+    }
+    
+    .driver-container {
+        padding-top: 48px;
+    }
+    
+    .driver-sidebar {
+        top: 48px;
+        height: calc(100vh - 48px);
+    }
+    
+    .driver-main {
+        padding: 10px;
+    }
+    
+    .kpi-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 8px;
+    }
+    
+    .modal {
+        max-height: 85vh;
+    }
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+/* Hide on mobile, show on desktop */
+@media (max-width: 767px) {
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+@media (min-width: 768px) {
+    .show-mobile {
+        display: none !important;
+    }
+}
+
+/* Prevent text zoom on input focus (iOS) */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+textarea,
+select {
+    font-size: 16px;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Fix for bottom safe area (mobile nav bars) */
+.driver-footer {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+/* Touchable targets - min 44x44px */
+button,
+a.btn,
+input[type="checkbox"],
+input[type="radio"] {
+    min-height: 44px;
+    min-width: 44px;
+}
+
+/* Touch-friendly spacing */
+@media (hover: none) and (pointer: coarse) {
+    .nav-link,
+    .card,
+    .kpi-card,
+    .btn {
+        padding: 12px;
+        border-radius: 8px;
+    }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: var(--bg-primary);
+        color: var(--text-primary);
+    }
+}
+
+/* Light mode support */
+@media (prefers-color-scheme: light) {
+    body {
+        background: var(--bg-primary);
+        color: var(--text-primary);
+    }
+}
