@@ -415,14 +415,14 @@
             
             // Закрытие модальных окон по клику вне области
             document.addEventListener('click', (e) => {
-                if (e.target.classList.contains('modal')) {
+                if (e.target.classList.contains('modal') && e.target.id !== 'detail-modal') {
                     this.modal.closeAll();
                 }
             });
             
             // Закрытие модальных окон по ESC
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
+                if (e.key === 'Escape' && !document.getElementById('detail-modal')?.style.display === 'flex') {
                     this.modal.closeAll();
                 }
             });

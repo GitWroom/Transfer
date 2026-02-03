@@ -38,17 +38,23 @@
     <?php endif; ?>
 </div> <!-- /main-layout -->
 
+<!-- Mobile Overlay -->
+<div class="mobile-overlay" onclick="closeMobileSidebar()"></div>
+
 <!-- Подключаем модальные окна -->
 <?php require_once __DIR__ . '/modals.php'; ?>
 
 <!-- Подключаем скрипты -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="/js/api.js"></script>
-<script src="/js/toast.js"></script>
-<script src="/js/calendar.js"></script>
-<script src="/js/activity-feed.js"></script>
-<script src="/js/modals.js"></script>
-<script src="/js/detail-modals.js"></script>
+<script src="/js/api.js?v=1738495200"></script>
+<script src="/js/core.js?v=<?php echo time(); ?>"></script>
+<script src="/js/app.js?v=<?php echo time(); ?>"></script>
+<script src="/js/toast.js?v=<?php echo time(); ?>"></script>
+<script src="/js/calendar.js?v=<?php echo time(); ?>"></script>
+<script src="/js/activity-feed.js?v=<?php echo time(); ?>"></script>
+<script src="/js/modals.js?v=<?php echo time(); ?>"></script>
+<script src="/js/detail-modals.js?v=<?php echo time(); ?>"></script>
+<script src="/js/global-search.js?v=<?php echo time(); ?>"></script>
 <!-- theme.js загружается в header.php для предотвращения мерцания -->
 
 <!-- Скрипты -->
@@ -83,6 +89,7 @@ function applyDateFilter() {
         window.location.href = `?date_from=${dateFilter.value}&date_to=${dateFilter.value}`;
     }
 }
+
 </script>
 
 <!-- Yandex Maps Script -->

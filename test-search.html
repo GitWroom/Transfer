@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Тест поиска - TRANSFER CRM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2563eb;
+            margin-bottom: 30px;
+        }
+        .search-box {
+            margin-bottom: 30px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        .results-section {
+            margin-top: 20px;
+        }
+        .entity-group {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        .entity-group h3 {
+            margin: 0 0 15px 0;
+            color: #475569;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .result-item {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 6px;
+            border-left: 3px solid #2563eb;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .result-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .result-title {
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+        .result-meta {
+            font-size: 13px;
+            color: #64748b;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+        }
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .stat-badge {
+            padding: 8px 16px;
+            background: #2563eb;
+            color: white;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-search"></i> Тест глобального поиска</h1>
+        
+        <div class="search-box">
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Введите запрос для поиска (минимум 2 символа)..."
+                autocomplete="off"
+            >
+        </div>
+
+        <div id="results" class="results-section"></div>
+    </div>
+
+    <script>
+        let searchTimeout = null;
+
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const query = e.target.value.trim();
+            
+            if (searchTimeout) clearTimeout(searchTimeout);
+            
+            if (query.length < 2) {
+                document.getElementById('results').innerHTML = '';
+                return;
+            }
+
+            document.getElementById('results').innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin fa-2x"></i><p>Поиск...</p></div>';
+
+            searchTimeout = setTimeout(() => performSearch(query), 300);
+        });
+
+        async function performSearch(query) {
+            try {
+                const [applications, drivers, vehicles, users, companies] = await Promise.all([
+                    fetch(`/api/applications.php?search=${encodeURIComponent(query)}`).then(r => r.json()),
+                    fetch(`/api/drivers.php?list=1&search=${encodeURIComponent(query)}`).then(r => r.json()),
+                    fetch(`/api/vehicles.php?search=${encodeURIComponent(query)}`).then(r => r.json()),
+                    fetch(`/api/users.php?list=1&search=${encodeURIComponent(query)}`).then(r => r.json()),
+                    fetch(`/api/companies.php?list=1&search=${encodeURIComponent(query)}`).then(r => r.json())
+                ]);
+
+                displayResults({
+                    applications: applications.items || [],
+                    drivers: drivers.items || [],
+                    vehicles: vehicles.items || [],
+                    users: users.items || [],
+                    companies: companies.items || []
+                });
+            } catch (error) {
+                console.error('Search error:', error);
+                document.getElementById('results').innerHTML = '<div class="no-results"><i class="fas fa-exclamation-triangle fa-2x"></i><p>Ошибка поиска</p></div>';
+            }
+        }
+
+        function displayResults(results) {
+            const total = results.applications.length + results.drivers.length + results.vehicles.length + results.users.length + results.companies.length;
+
+            if (total === 0) {
+                document.getElementById('results').innerHTML = '<div class="no-results"><i class="fas fa-search fa-2x"></i><p>Ничего не найдено</p></div>';
+                return;
+            }
+
+            let html = '<div class="stats">';
+            html += `<div class="stat-badge">Всего: ${total}</div>`;
+            if (results.applications.length > 0) html += `<div class="stat-badge">Заявки: ${results.applications.length}</div>`;
+            if (results.drivers.length > 0) html += `<div class="stat-badge">Водители: ${results.drivers.length}</div>`;
+            if (results.vehicles.length > 0) html += `<div class="stat-badge">Авто: ${results.vehicles.length}</div>`;
+            if (results.users.length > 0) html += `<div class="stat-badge">Пользователи: ${results.users.length}</div>`;
+            if (results.companies.length > 0) html += `<div class="stat-badge">Компании: ${results.companies.length}</div>`;
+            html += '</div>';
+
+            if (results.applications.length > 0) {
+                html += '<div class="entity-group"><h3><i class="fas fa-file-alt"></i> Заявки</h3>';
+                results.applications.forEach(app => {
+                    html += `<div class="result-item">
+                        <div class="result-title"><i class="fas fa-file-alt" style="color: #2563eb;"></i> Заявка #${app.app_number || app.id}</div>
+                        <div class="result-meta">${app.point_a_city || ''} → ${app.point_b_city || ''} • ${app.customer_name || 'Без заказчика'}</div>
+                    </div>`;
+                });
+                html += '</div>';
+            }
+
+            if (results.drivers.length > 0) {
+                html += '<div class="entity-group"><h3><i class="fas fa-user"></i> Водители</h3>';
+                results.drivers.forEach(driver => {
+                    html += `<div class="result-item">
+                        <div class="result-title"><i class="fas fa-user" style="color: #10b981;"></i> ${driver.full_name || driver.name}</div>
+                        <div class="result-meta">${driver.phone || 'Без телефона'} • ${driver.license_number || 'Без ВУ'}</div>
+                    </div>`;
+                });
+                html += '</div>';
+            }
+
+            if (results.vehicles.length > 0) {
+                html += '<div class="entity-group"><h3><i class="fas fa-car"></i> Автомобили</h3>';
+                results.vehicles.forEach(vehicle => {
+                    html += `<div class="result-item">
+                        <div class="result-title"><i class="fas fa-car" style="color: #f59e0b;"></i> ${vehicle.brand} ${vehicle.model}</div>
+                        <div class="result-meta">${vehicle.license_plate || 'Без номера'} • ${vehicle.color || 'Цвет не указан'}</div>
+                    </div>`;
+                });
+                html += '</div>';
+            }
+
+            if (results.users.length > 0) {
+                html += '<div class="entity-group"><h3><i class="fas fa-users"></i> Пользователи</h3>';
+                results.users.forEach(user => {
+                    html += `<div class="result-item">
+                        <div class="result-title"><i class="fas fa-user-circle" style="color: #8b5cf6;"></i> ${user.full_name}</div>
+                        <div class="result-meta">${user.email || ''} • ${user.role || 'Роль не указана'}</div>
+                    </div>`;
+                });
+                html += '</div>';
+            }
+
+            if (results.companies.length > 0) {
+                html += '<div class="entity-group"><h3><i class="fas fa-building"></i> Компании</h3>';
+                results.companies.forEach(company => {
+                    html += `<div class="result-item">
+                        <div class="result-title"><i class="fas fa-building" style="color: #ef4444;"></i> ${company.name}</div>
+                        <div class="result-meta">${company.city || 'Город не указан'} • ИНН: ${company.inn || 'Не указан'}</div>
+                    </div>`;
+                });
+                html += '</div>';
+            }
+
+            document.getElementById('results').innerHTML = html;
+        }
+    </script>
+</body>
+</html>

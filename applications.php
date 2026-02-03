@@ -9,23 +9,61 @@ require_once __DIR__ . '/templates/header.php';
 require_once __DIR__ . '/templates/sidebar.php';
 ?>
 
-<main class="main-content">
-    <div class="content-wrapper">
-        <div class="module-header">
+<div class="module-header">
             <h1 class="module-title">Заявки</h1>
             <p class="module-subtitle">Управление всеми заявками</p>
         </div>
 
+        <!-- КПИ БЛОК -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon modern-blue"><i class="fas fa-clipboard-list"></i></div>
+                <div class="kpi-label">ВСЕГО ЗАЯВОК</div>
+                <div class="kpi-value" id="app-kpi-total">0</div>
+            </div>
+            <div class="kpi-card" onclick="filterApplicationsByStatus('new')" style="cursor: pointer;">
+                <div class="kpi-icon modern-green"><i class="fas fa-flag"></i></div>
+                <div class="kpi-label">НОВЫЕ</div>
+                <div class="kpi-value" id="app-kpi-new">0</div>
+            </div>
+            <div class="kpi-card" onclick="filterApplicationsByStatus('in_progress')" style="cursor: pointer;">
+                <div class="kpi-icon modern-orange"><i class="fas fa-spinner"></i></div>
+                <div class="kpi-label">В ПРОЦЕССЕ</div>
+                <div class="kpi-value" id="app-kpi-inprogress">0</div>
+            </div>
+            <div class="kpi-card" onclick="filterApplicationsByStatus('completed')" style="cursor: pointer;">
+                <div class="kpi-icon modern-green"><i class="fas fa-check-circle"></i></div>
+                <div class="kpi-label">ВЫПОЛНЕНО</div>
+                <div class="kpi-value" id="app-kpi-completed">0</div>
+            </div>
+        </div>
+
+        <!-- ACTIONS БЛОК -->
+        <div class="actions-grid">
+            <button type="button" class="action-card" onclick="openModal('modal-create-application')">
+                <i class="fas fa-plus"></i> Создать заявку
+            </button>
+            <button type="button" class="action-card" onclick="window.print()">
+                <i class="fas fa-print"></i> Печать
+            </button>
+            <button type="button" class="action-card" onclick="exportApplications()">
+                <i class="fas fa-file-export"></i> Экспорт
+            </button>
+            <button type="button" class="action-card" onclick="toggleFilters()">
+                <i class="fas fa-filter"></i> Фильтры
+            </button>
+        </div>
+
         <!-- Фильтры -->
-        <div class="filter-bar" style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
-            <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
-                <div>
-                    <label style="font-weight: bold; margin-right: 10px;">Дата:</label>
-                    <input type="date" id="filter-date" value="<?php echo date('Y-m-d'); ?>" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+        <div class="filter-bar" id="filter-bar" style="display: none; margin-bottom: var(--spacing-lg); padding: var(--spacing-lg); background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-lg);">
+            <div style="display: flex; gap: var(--spacing); align-items: center; flex-wrap: wrap;">
+                <div class="form-group" style="margin: 0;">
+                    <label style="font-weight: 600; margin-right: 10px; color: var(--text-primary);">Дата:</label>
+                    <input type="date" id="filter-date" value="<?php echo date('Y-m-d'); ?>" class="form-control" style="padding: 8px; border: 1px solid var(--border-color); border-radius: var(--radius);">
                 </div>
-                <div>
-                    <label style="font-weight: bold; margin-right: 10px;">Статус:</label>
-                    <select id="filter-status" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                <div class="form-group" style="margin: 0;">
+                    <label style="font-weight: 600; margin-right: 10px; color: var(--text-primary);">Статус:</label>
+                    <select id="filter-status" class="form-control" style="padding: 8px; border: 1px solid var(--border-color); border-radius: var(--radius);">
                         <option value="">Все</option>
                         <option value="new">Новые</option>
                         <option value="accepted">Принятые</option>
@@ -34,24 +72,17 @@ require_once __DIR__ . '/templates/sidebar.php';
                         <option value="cancelled">Отмененные</option>
                     </select>
                 </div>
-                <button onclick="loadApplications()" style="padding: 8px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
-                    <i class="fas fa-filter"></i> Применить фильтры
+                <button onclick="loadApplications()" class="btn btn-primary" style="padding: 8px 20px;">
+                    <i class="fas fa-search"></i> Применить
                 </button>
-                <button onclick="resetFilters()" style="padding: 8px 20px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                <button onclick="resetFilters()" class="btn btn-secondary" style="padding: 8px 20px;">
                     <i class="fas fa-redo"></i> Сбросить
                 </button>
             </div>
         </div>
 
-        <!-- Кнопка создания заявки -->
-        <div style="margin-bottom: 20px;">
-            <button onclick="openCreateApplicationModal()" style="padding: 12px 25px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold;">
-                <i class="fas fa-plus"></i> Создать заявку
-            </button>
-        </div>
-
         <!-- Таблица заявок -->
-        <div class="table-responsive">
+        <div class="table-wrapper">
             <table class="table" id="applications-table">
                 <thead>
                     <tr>
@@ -81,8 +112,6 @@ require_once __DIR__ . '/templates/sidebar.php';
                 </tbody>
             </table>
         </div>
-    </div>
-</main>
 
 <?php
 require_once __DIR__ . '/templates/footer.php';
@@ -282,23 +311,91 @@ require_once __DIR__ . '/templates/footer.php';
 </div>
 
 <script>
+console.log('🔧 applications.php SCRIPT LOADED - script tag executing');
+
 let currentApplicationId = null;
 let applicationsData = [];
 let driversData = [];
 let vehiclesData = [];
 let companiesData = [];
 
+console.log('🔧 Global variables initialized');
+
 // Загрузка данных при загрузке страницы
 window.addEventListener('DOMContentLoaded', function() {
+    console.log('🌍 DOMContentLoaded event fired');
     loadApplications();
     loadSupportData();
+    updateKPICards();
 });
+
+// Обновление KPI карточек
+function updateKPICards() {
+    const total = applicationsData.length;
+    const newCount = applicationsData.filter(app => app.status === 'new').length;
+    const inProgressCount = applicationsData.filter(app => app.status === 'in_progress').length;
+    const completedCount = applicationsData.filter(app => app.status === 'completed').length;
+    
+    document.getElementById('app-kpi-total').textContent = total;
+    document.getElementById('app-kpi-new').textContent = newCount;
+    document.getElementById('app-kpi-inprogress').textContent = inProgressCount;
+    document.getElementById('app-kpi-completed').textContent = completedCount;
+}
+
+// Фильтрация по статусу
+function filterApplicationsByStatus(status) {
+    const statusSelect = document.getElementById('filter-status');
+    statusSelect.value = status;
+    loadApplications();
+}
+
+// Переключение видимости фильтров
+function toggleFilters() {
+    const filterBar = document.getElementById('filter-bar');
+    if (filterBar.style.display === 'none') {
+        filterBar.style.display = 'block';
+    } else {
+        filterBar.style.display = 'none';
+    }
+}
+
+// Экспорт заявок
+function exportApplications() {
+    if (applicationsData.length === 0) {
+        showNotification('Нет данных для экспорта', 'warning');
+        return;
+    }
+    
+    // Простой CSV экспорт
+    const headers = ['Номер', 'Дата', 'Откуда', 'Куда', 'Заказчик', 'Телефон', 'Водитель', 'Сумма', 'Статус'];
+    const rows = applicationsData.map(app => [
+        app.app_number,
+        app.trip_date,
+        app.point_a_city + ' - ' + app.point_a_address,
+        app.point_b_city + ' - ' + app.point_b_address,
+        app.customer_name,
+        app.customer_phone,
+        app.driver_name || '-',
+        app.order_amount,
+        app.status
+    ]);
+    
+    const csvContent = [headers, ...rows].map(row => row.join(',')).join('\n');
+    const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'applications_' + new Date().toISOString().split('T')[0] + '.csv';
+    link.click();
+}
 
 // Загрузка заявок
 async function loadApplications() {
     try {
+        console.log('📥 loadApplications() called');
         const date = document.getElementById('filter-date').value;
         const status = document.getElementById('filter-status').value;
+        
+        console.log('📅 Date:', date, 'Status:', status);
         
         const params = new URLSearchParams();
         params.append('date', date);
@@ -306,18 +403,25 @@ async function loadApplications() {
             params.append('status', status);
         }
         
-        const response = await fetch(`/api/applications.php?${params.toString()}`);
+        const url = `/api/applications.php?${params.toString()}`;
+        console.log('🌐 Fetching:', url);
+        
+        const response = await fetch(url);
         const result = await response.json();
+        
+        console.log('✅ API Response:', result.success, 'Items:', result.items ? result.items.length : 0);
         
         if (result.success) {
             applicationsData = result.items || [];
+            console.log('📊 applicationsData set to', applicationsData.length, 'items');
             renderApplicationsTable();
+            updateKPICards();
         } else {
-            console.error('Ошибка загрузки заявок:', result.message);
+            console.error('❌ Ошибка загрузки заявок:', result.message);
             showNotification('Ошибка загрузки заявок: ' + result.message, 'error');
         }
     } catch (error) {
-        console.error('Ошибка сети:', error);
+        console.error('❌ Ошибка сети:', error);
         showNotification('Ошибка сети при загрузке заявок', 'error');
     }
 }
@@ -355,16 +459,25 @@ async function loadSupportData() {
 // Отображение таблицы заявок
 function renderApplicationsTable() {
     const tbody = document.getElementById('applications-table-body');
+    console.log('📋 BEFORE RENDER - tbody HTML:', tbody.innerHTML.substring(0, 200));
+    
     tbody.innerHTML = '';
     
+    console.log('🔍 renderApplicationsTable() called with', applicationsData.length, 'items');
+    
     if (applicationsData.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="12" style="text-align: center;">Нет данных</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="14" style="text-align: center;">Нет данных</td></tr>';
         return;
     }
     
     applicationsData.forEach(app => {
+        console.log('📝 Rendering row for app:', app.app_number, 'with', Object.keys(app).length, 'fields');
         const row = document.createElement('tr');
-        row.onclick = () => detailModals.openApplication(app.id);
+        row.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            detailModals.openApplication(app.id, e);
+        };
         row.style.cursor = 'pointer';
         
         row.innerHTML = `
@@ -382,7 +495,7 @@ function renderApplicationsTable() {
             <td>${app.additional_services_sum ? app.additional_services_sum + ' ₽' : '-'}</td>
             <td><span class="status-badge status-${app.status}">${getStatusText(app.status)}</span></td>
             <td>
-                <button class="btn-icon" onclick="event.stopPropagation(); detailModals.openApplication(${app.id})">
+                <button class="btn-icon" onclick="event.stopPropagation(); detailModals.openApplication(${app.id}, event)">
                     <i class="fas fa-eye"></i>
                 </button>
             </td>
@@ -390,6 +503,215 @@ function renderApplicationsTable() {
         
         tbody.appendChild(row);
     });
+    
+    console.log('✅ Table rendered successfully. Total rows:', tbody.querySelectorAll('tr').length);
+    
+    // Проверяем сколько TD в каждой строке
+    const firstRow = tbody.querySelector('tr');
+    if (firstRow) {
+        const tdCount = firstRow.querySelectorAll('td').length;
+        console.log('🔢 First row TD count:', tdCount);
+        console.log('🔢 Expected TD count: 14');
+        
+        // 🔴 КРИТИЧНО: Выводим РЕАЛЬНЫЙ HTML первой строки
+        console.log('🔴 РЕАЛЬНЫЙ HTML ПЕРВОЙ СТРОКИ:');
+        console.log(firstRow.innerHTML);
+        
+        // 🔴 ДИАГНОСТИКА: ДЕТАЛЬНО проверяем ПЕРВЫЙ TD
+        const firstTd = firstRow.querySelector('td');
+        if (firstTd) {
+            const computed = window.getComputedStyle(firstTd);
+            console.log('🔴 ПЕРВЫЙ TD ДЕТАЛЬНО:', {
+                textContent: firstTd.textContent,
+                innerHTML: firstTd.innerHTML,
+                offsetWidth: firstTd.offsetWidth,
+                offsetHeight: firstTd.offsetHeight,
+                clientWidth: firstTd.clientWidth,
+                display: computed.display,
+                visibility: computed.visibility,
+                width: computed.width,
+                minWidth: computed.minWidth,
+                maxWidth: computed.maxWidth,
+                position: computed.position,
+                left: computed.left,
+                marginLeft: computed.marginLeft,
+                paddingLeft: computed.paddingLeft,
+                transform: computed.transform
+            });
+        }
+        
+        // 🔴 ПРОВЕРЯЕМ ЗАГОЛОВОК
+        const thead = document.querySelector('table thead tr');
+        if (thead) {
+            const thCount = thead.querySelectorAll('th').length;
+            console.log('🔴 ЗАГОЛОВОК: TH count:', thCount);
+        }
+        
+    }
+    
+    // 🔴 ДИАГНОСТИКА КОНТЕЙНЕРА ТАБЛИЦЫ
+    console.log('=== 🔴 ДИАГНОСТИКА КОНТЕЙНЕРА ТАБЛИЦЫ ===');
+    const table = document.getElementById('applications-table');
+    const tableWrapper = document.querySelector('.table-wrapper');
+    const tableContainer = document.querySelector('.table-container');
+    const tableResponsive = document.querySelector('.table-responsive');
+    
+    if (table) {
+        const tableComputed = window.getComputedStyle(table);
+        console.log('📊 TABLE CSS:', {
+            display: tableComputed.display,
+            width: tableComputed.width,
+            maxWidth: tableComputed.maxWidth,
+            overflow: tableComputed.overflow,
+            overflowX: tableComputed.overflowX,
+            borderCollapse: tableComputed.borderCollapse
+        });
+    }
+    
+    if (tableWrapper) {
+        const wrapperComputed = window.getComputedStyle(tableWrapper);
+        console.log('📦 TABLE-WRAPPER CSS:', {
+            display: wrapperComputed.display,
+            width: wrapperComputed.width,
+            maxWidth: wrapperComputed.maxWidth,
+            overflow: wrapperComputed.overflow,
+            overflowX: wrapperComputed.overflowX,
+            paddingLeft: wrapperComputed.paddingLeft,
+            paddingRight: wrapperComputed.paddingRight,
+            paddingTop: wrapperComputed.paddingTop,
+            paddingBottom: wrapperComputed.paddingBottom,
+            borderLeft: wrapperComputed.borderLeft,
+            borderRight: wrapperComputed.borderRight,
+            boxSizing: wrapperComputed.boxSizing
+        });
+        
+        // Проверяем есть ли scrollbar
+        if (tableWrapper.scrollHeight > tableWrapper.clientHeight) {
+            console.log('⚠️ TABLE-WRAPPER: Вертикальный scrollbar присутствует (scrollHeight: ' + tableWrapper.scrollHeight + ', clientHeight: ' + tableWrapper.clientHeight + ')');
+        }
+        if (tableWrapper.scrollWidth > tableWrapper.clientWidth) {
+            console.log('⚠️ TABLE-WRAPPER: Горизонтальный scrollbar присутствует (scrollWidth: ' + tableWrapper.scrollWidth + ', clientWidth: ' + tableWrapper.clientWidth + ')');
+        }
+    }
+    
+    if (tableContainer) {
+        const containerComputed = window.getComputedStyle(tableContainer);
+        console.log('📦 TABLE-CONTAINER CSS:', {
+            display: containerComputed.display,
+            width: containerComputed.width,
+            maxWidth: containerComputed.maxWidth,
+            overflow: containerComputed.overflow,
+            overflowX: containerComputed.overflowX
+        });
+    }
+    
+    if (tableResponsive) {
+        const responsiveComputed = window.getComputedStyle(tableResponsive);
+        console.log('📦 TABLE-RESPONSIVE CSS:', {
+            display: responsiveComputed.display,
+            width: responsiveComputed.width,
+            maxWidth: responsiveComputed.maxWidth,
+            overflow: responsiveComputed.overflow,
+            overflowX: responsiveComputed.overflowX
+        });
+    }
+    
+    // 🔴 ДИАГНОСТИКА РОДИТЕЛЬСКИХ КОНТЕЙНЕРОВ
+    console.log('=== 🔴 РОДИТЕЛЬСКИЕ КОНТЕЙНЕРЫ ===');
+    const mainContent = document.querySelector('.main-content');
+    const moduleContent = document.querySelector('.module-content');
+    const contentArea = document.querySelector('.content-area');
+    
+    if (mainContent) {
+        const mainComputed = window.getComputedStyle(mainContent);
+        console.log('📦 MAIN-CONTENT CSS:', {
+            display: mainComputed.display,
+            width: mainComputed.width,
+            maxWidth: mainComputed.maxWidth,
+            overflow: mainComputed.overflow,
+            overflowX: mainComputed.overflowX
+        });
+        
+        // 🔴 Проверяем INLINE STYLES
+        console.log('📋 MAIN-CONTENT INLINE STYLE:', mainContent.getAttribute('style'));
+        
+        // 🔴 Проверяем все классы
+        console.log('📋 MAIN-CONTENT CLASSES:', mainContent.className);
+        
+        // 🔴 Проверяем родителя main-layout
+        const mainLayout = mainContent.parentElement;
+        if (mainLayout) {
+            const layoutComputed = window.getComputedStyle(mainLayout);
+            console.log('📦 MAIN-LAYOUT CSS:', {
+                display: layoutComputed.display,
+                width: layoutComputed.width,
+                gap: layoutComputed.gap,
+                flexDirection: layoutComputed.flexDirection
+            });
+            console.log('📋 MAIN-LAYOUT INLINE STYLE:', mainLayout.getAttribute('style'));
+        }
+    }
+    
+    if (moduleContent) {
+        const moduleComputed = window.getComputedStyle(moduleContent);
+        console.log('📦 MODULE-CONTENT CSS:', {
+            display: moduleComputed.display,
+            width: moduleComputed.width,
+            maxWidth: moduleComputed.maxWidth,
+            overflow: moduleComputed.overflow,
+            overflowX: moduleComputed.overflowX
+        });
+    }
+    
+    if (contentArea) {
+        const areaComputed = window.getComputedStyle(contentArea);
+        console.log('📦 CONTENT-AREA CSS:', {
+            display: areaComputed.display,
+            width: areaComputed.width,
+            maxWidth: areaComputed.maxWidth,
+            overflow: areaComputed.overflow,
+            overflowX: areaComputed.overflowX
+        });
+    }
+    
+    // Проверяем родителя table-wrapper
+    if (tableWrapper) {
+        const parent = tableWrapper.parentElement;
+        if (parent) {
+            const parentComputed = window.getComputedStyle(parent);
+            console.log('📦 TABLE-WRAPPER PARENT CSS:', {
+                tagName: parent.tagName,
+                className: parent.className,
+                display: parentComputed.display,
+                width: parentComputed.width,
+                maxWidth: parentComputed.maxWidth,
+                overflow: parentComputed.overflow,
+                overflowX: parentComputed.overflowX,
+                paddingLeft: parentComputed.paddingLeft,
+                paddingRight: parentComputed.paddingRight,
+                paddingTop: parentComputed.paddingTop,
+                paddingBottom: parentComputed.paddingBottom,
+                boxSizing: parentComputed.boxSizing
+            });
+            
+            // Проверяем ДЕДУШКУ (parent's parent)
+            const grandparent = parent.parentElement;
+            if (grandparent) {
+                const grandparentComputed = window.getComputedStyle(grandparent);
+                console.log('📦 TABLE-WRAPPER GRANDPARENT CSS:', {
+                    tagName: grandparent.tagName,
+                    className: grandparent.className,
+                    display: grandparentComputed.display,
+                    width: grandparentComputed.width,
+                    maxWidth: grandparentComputed.maxWidth,
+                    gridTemplateColumns: grandparentComputed.gridTemplateColumns,
+                    gap: grandparentComputed.gap
+                });
+            }
+        }
+    }
+    
+    console.log('📋 AFTER RENDER - tbody HTML:', tbody.innerHTML.substring(0, 300));
 }
 
 // Просмотр заявки

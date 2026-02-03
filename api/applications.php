@@ -103,6 +103,25 @@ try {
             $params[':filter_status'] = $filterStatus;
         }
         
+        // Поиск по тексту
+        $searchQuery = $_GET['search'] ?? null;
+        if ($searchQuery && strlen($searchQuery) >= 2) {
+            $searchLike = '%' . $searchQuery . '%';
+            $query .= " AND (
+                a.app_number LIKE :search 
+                OR a.customer_name LIKE :search 
+                OR a.customer_phone LIKE :search
+                OR a.point_a_city LIKE :search
+                OR a.point_b_city LIKE :search
+                OR a.route_from LIKE :search
+                OR a.route_to LIKE :search
+                OR d.full_name LIKE :search
+                OR v.license_plate LIKE :search
+                OR CONCAT(v.brand, ' ', v.model) LIKE :search
+            )";
+            $params[':search'] = $searchLike;
+        }
+        
         // Фильтрация по роли пользователя (только если есть сессия)
         $userRole = $_SESSION['user_role'] ?? null;
         $userId = ApiHelper::normalizeNumericValue($_SESSION['user_id'] ?? null, true);

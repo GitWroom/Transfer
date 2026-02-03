@@ -188,47 +188,50 @@ require_once __DIR__ . '/templates/sidebar.php';
 
     <!-- QUICK ACTIONS -->
     <div class="actions-grid">
-        <div class="action-card" onclick="refreshTracking()">
-            <div class="action-icon"><i class="fas fa-sync-alt"></i></div>
-            <div class="action-label">Обновить</div>
-        </div>
+        <button type="button" class="action-card" onclick="refreshTracking()">
+            <i class="fas fa-sync-alt"></i> Обновить
+        </button>
 
-        <div class="action-card" onclick="showLiveMap()">
-            <div class="action-icon"><i class="fas fa-map"></i></div>
-            <div class="action-label">Живая карта</div>
-        </div>
+        <button type="button" class="action-card" onclick="showLiveMap()">
+            <i class="fas fa-map"></i> Живая карта
+        </button>
 
-        <div class="action-card" onclick="trackingSettings()">
-            <div class="action-icon"><i class="fas fa-cog"></i></div>
-            <div class="action-label">Настройки</div>
-        </div>
+        <button type="button" class="action-card" onclick="trackingSettings()">
+            <i class="fas fa-cog"></i> Настройки
+        </button>
+
+        <button type="button" class="action-card" onclick="exportTracking()">
+            <i class="fas fa-download"></i> Экспорт
+        </button>
     </div>
 
-    <!-- MAP CONTROL BUTTONS (Single Row) -->
-    <div class="tracking-controls" style="display: flex; gap: 12px; margin-top: 16px; margin-bottom: 16px; height: 10mm;">
-        <button class="tracking-control-btn" onclick="focusOnAll()" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0 16px; cursor: pointer; transition: var(--transition-fast); font-size: 14px; font-weight: 500; color: var(--text-primary);">
+    <!-- MAP CONTROL BUTTONS -->
+    <div class="module-section">
+        <div class="control-grid">
+        <button class="control-btn" onclick="focusOnAll()">
             <i class="fas fa-users"></i>
             <span>Все водители</span>
         </button>
         
-        <button class="tracking-control-btn" onclick="toggleHeatmap()" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0 16px; cursor: pointer; transition: var(--transition-fast); font-size: 14px; font-weight: 500; color: var(--text-primary);">
+        <button class="control-btn" onclick="toggleHeatmap()">
             <i class="fas fa-fire"></i>
             <span>Тепловая карта</span>
         </button>
         
-        <button class="tracking-control-btn" onclick="exportTracking()" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0 16px; cursor: pointer; transition: var(--transition-fast); font-size: 14px; font-weight: 500; color: var(--text-primary);">
+        <button class="control-btn" onclick="exportTracking()">
             <i class="fas fa-download"></i>
             <span>Экспорт</span>
         </button>
+        </div>
     </div>
 
     <!-- Map and Drivers List -->
-    <div class="table-container">
-        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px;">
+    <div class="module-section">
+        <div class="split-grid">
             <!-- Карта -->
-            <div>
-                <div style="padding: 16px; border-bottom: 1px solid var(--border-color);">
-                    <h4 style="margin: 0; font-size: 16px; font-weight: 600;">
+            <div class="panel">
+                <div class="panel-header">
+                    <h4 class="panel-title">
                         <i class="fas fa-map"></i> Карта местоположения
                     </h4>
                 </div>
@@ -236,9 +239,9 @@ require_once __DIR__ . '/templates/sidebar.php';
             </div>
 
             <!-- Список водителей -->
-            <div style="border-left: 1px solid var(--border-color);">
-                <div style="padding: 16px; border-bottom: 1px solid var(--border-color);">
-                    <h4 style="margin: 0; font-size: 16px; font-weight: 600;">
+            <div class="panel">
+                <div class="panel-header">
+                    <h4 class="panel-title">
                         <i class="fas fa-users"></i> Водители (<span id="drivers-count"><?php echo $stats['active_drivers'] + $stats['available']; ?></span>)
                     </h4>
                 </div>

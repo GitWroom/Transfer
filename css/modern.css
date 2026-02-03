@@ -420,8 +420,19 @@
     box-shadow: var(--shadow);
 }
 
+/* Table wrapper with scroll */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    margin-bottom: var(--spacing-lg, 2rem);
+}
+
 .table {
     width: 100%;
+    min-width: 800px;
     border-collapse: collapse;
     background-color: var(--bg-primary);
 }

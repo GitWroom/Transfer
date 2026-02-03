@@ -4,6 +4,12 @@
  * Includes HTML head, top navigation bar with user info
  */
 
+// КРИТИЧНО: Отключаем кэш СТРАНИЦ
+header('Cache-Control: no-cache, no-store, must-revalidate, max-age=0');
+header('Pragma: no-cache');
+header('Expires: 0');
+header('Clear-Site-Data: "cache"');
+
 // Get user data from session
 $user_full_name = $_SESSION['full_name'] ?? 'Пользователь';
 $user_role = $_SESSION['user_role'] ?? 'user';
@@ -29,24 +35,32 @@ $page_title = $page_title ?? 'CRM ProfTransfer';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title><?php echo htmlspecialchars($page_title); ?> - CRM ProfTransfer</title>
+    
+    <!-- Cache busting - generated on each load -->
+    <!-- BUILD: <?php echo date('Y-m-d H:i:s.u'); ?> -->
     
     <!-- CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="/css/theme.css">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/modals.css">
-    <link rel="stylesheet" href="/css/responsive.css">
-    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/theme.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/css/layout.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/css/modern.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/css/animations.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/css/modals.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/css/responsive.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="/css/style.css?v=<?php echo time(); ?>">
     
     <!-- Theme Script - Load Early to Prevent Flash -->
-    <script src="/js/theme.js"></script>
+    <script src="/js/theme.js?v=<?php echo time(); ?>"></script>
 </head>
 <body>
     <div class="main-layout">
         <!-- Top Header Bar -->
-        <header class="top-header" style="background: var(--bg-header); border-bottom: 1px solid var(--border-color); padding: 0 24px; height: var(--header-height); display: flex; align-items: center; justify-content: space-between; position: fixed; top: 0; left: 0; right: 0; z-index: 100;">
+        <header class="top-header" style="background: var(--bg-header); border-bottom: 1px solid var(--border-color); padding: 0 24px; height: var(--header-height); display: flex; align-items: center; justify-content: space-between; position: fixed; top: 0; left: 0; right: 0; z-index: 1100;">
             <div class="header-left" style="display: flex; align-items: center; gap: 16px;">
                 <button class="mobile-menu-toggle" onclick="toggleMobileSidebar()" style="display: none; background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-primary);">
                     <i class="fas fa-bars"></i>
@@ -54,6 +68,17 @@ $page_title = $page_title ?? 'CRM ProfTransfer';
                 <div class="header-logo" style="font-size: 20px; font-weight: 600; color: var(--primary-color); display: flex; align-items: center; gap: 8px;">
                     <i class="fas fa-truck"></i>
                     <span>CRM ProfTransfer</span>
+                </div>
+                
+                <!-- Универсальный поиск -->
+                <div class="global-search" style="margin-left: 24px; position: relative;">
+                    <input type="text" 
+                           id="globalSearch" 
+                           placeholder="Поиск по всем сущностям..." 
+                           style="width: 400px; max-width: calc(100vw - 500px); padding: 8px 36px 8px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-secondary); color: var(--text-primary); font-size: 14px;"
+                           oninput="performGlobalSearch(this.value)">
+                    <i class="fas fa-search" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none;"></i>
+                    <div id="searchResults" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); margin-top: 4px; max-height: 400px; overflow-y: auto; box-shadow: var(--shadow-lg); z-index: 1001;"></div>
                 </div>
             </div>
             
@@ -80,7 +105,7 @@ $page_title = $page_title ?? 'CRM ProfTransfer';
                 </div>
                 
                 <!-- User Dropdown Menu (Hidden by default) -->
-                <div id="userMenu" class="user-menu-dropdown" style="display: none; position: absolute; top: 60px; right: 24px; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); min-width: 200px; z-index: 1000;">
+                <div id="userMenu" class="user-menu-dropdown" style="display: none; position: fixed; top: 60px; right: 24px; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); min-width: 200px; z-index: 1200;">
                     <a href="/settings.php" style="display: block; padding: 12px 16px; color: var(--text-primary); text-decoration: none; border-bottom: 1px solid var(--border-color);">
                         <i class="fas fa-cog" style="margin-right: 8px;"></i> Настройки
                     </a>

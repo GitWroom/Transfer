@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>ФИНАЛЬНАЯ ИНСТРУКЦИЯ</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        h1 {
+            font-size: 48px;
+            color: #dc2626;
+            margin-bottom: 20px;
+        }
+        h1::before { content: '🔥 '; }
+        .step {
+            background: #fef2f2;
+            border-left: 5px solid #dc2626;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: left;
+            border-radius: 8px;
+        }
+        .step-number {
+            display: inline-block;
+            background: #dc2626;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-size: 20px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        .step h2 {
+            display: inline-block;
+            color: #991b1b;
+            font-size: 24px;
+            margin: 0;
+        }
+        .step p {
+            margin: 15px 0 0 55px;
+            color: #450a0a;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        .code {
+            background: #1e293b;
+            color: #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            margin: 15px 0 0 55px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .timer {
+            font-size: 72px;
+            color: #dc2626;
+            font-weight: bold;
+            margin: 30px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ПОСЛЕДНИЙ ШАГ</h1>
+        
+        <div class="timer" id="timer">5</div>
+        
+        <div class="step">
+            <span class="step-number">1</span>
+            <h2>ЗАКРОЙТЕ ЭТО ОКНО</h2>
+            <p>Закройте браузер <strong>ПОЛНОСТЬЮ</strong> (все вкладки и окна)</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">2</span>
+            <h2>ОТКРОЙТЕ ЗАНОВО</h2>
+            <p>Запустите браузер снова</p>
+        </div>
+
+        <div class="step">
+            <span class="step-number">3</span>
+            <h2>ОТКРОЙТЕ ОСНОВНУЮ СТРАНИЦУ</h2>
+            <div class="code">http://localhost:8080</div>
+        </div>
+
+        <div class="success">
+            ✅ Теперь ВСЁ должно работать!<br>
+            HTTP-заголовки no-cache добавлены на сервер.<br>
+            Браузер больше не будет кэшировать страницы.
+        </div>
+
+        <p style="color: #64748b; margin-top: 30px;">
+            Если проблема останется - перезагрузите компьютер.
+        </p>
+    </div>
+
+    <script>
+        let seconds = 5;
+        const timerEl = document.getElementById('timer');
+        
+        const countdown = setInterval(() => {
+            seconds--;
+            timerEl.textContent = seconds;
+            
+            if (seconds === 0) {
+                clearInterval(countdown);
+                timerEl.textContent = '✓';
+                timerEl.style.color = '#10b981';
+                
+                // Автоматически перенаправляем
+                setTimeout(() => {
+                    window.location.href = '/index.php';
+                }, 1000);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

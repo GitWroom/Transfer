@@ -15,6 +15,46 @@ const detailModals = {
         borderRadius: '8px'
     },
 
+    ensureModalHandlers() {
+        const modal = document.getElementById('detail-modal');
+        if (!modal) return;
+
+        const overlay = modal.querySelector('.modal-overlay');
+        const container = modal.querySelector('.modal-container');
+
+        // Prevent closing when clicking on overlay
+        if (overlay) {
+            overlay.onclick = (e) => {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                return false;
+            };
+        }
+
+        // Prevent closing when clicking inside container
+        if (container) {
+            container.onclick = (e) => {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                return false;
+            };
+            container.onmousedown = (e) => {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                return false;
+            };
+        }
+
+        // Prevent closing when clicking modal itself
+        modal.onclick = (e) => {
+            if (e.target === modal) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                return false;
+            }
+        };
+    },
+
     /**
      * Close any open detail modal
      */
@@ -29,7 +69,13 @@ const detailModals = {
     /**
      * Open application details modal
      */
-    async openApplication(id) {
+    async openApplication(id, event) {
+        // Предотвращаем всплытие события
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        
         try {
             this.showLoading();
             const response = await fetch(`/api/applications.php?id=${id}`);
@@ -49,7 +95,13 @@ const detailModals = {
     /**
      * Open driver details modal
      */
-    async openDriver(id) {
+    async openDriver(id, event) {
+        // Предотвращаем всплытие события
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        
         try {
             this.showLoading();
             const response = await fetch(`/api/drivers.php?id=${id}`);
@@ -69,7 +121,13 @@ const detailModals = {
     /**
      * Open vehicle details modal
      */
-    async openVehicle(id) {
+    async openVehicle(id, event) {
+        // Предотвращаем всплытие события
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        
         try {
             this.showLoading();
             const response = await fetch(`/api/vehicles.php?id=${id}`);
@@ -89,7 +147,11 @@ const detailModals = {
     /**
      * Open user details modal
      */
-    async openUser(id) {
+    async openUser(id, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
         try {
             this.showLoading();
             const response = await fetch(`/api/users.php?id=${id}`);
@@ -109,7 +171,11 @@ const detailModals = {
     /**
      * Open company details modal
      */
-    async openCompany(id) {
+    async openCompany(id, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
         try {
             this.showLoading();
             const response = await fetch(`/api/companies.php?id=${id}`);
@@ -129,7 +195,11 @@ const detailModals = {
     /**
      * Open invoice details modal
      */
-    async openInvoice(id) {
+    async openInvoice(id, event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
         try {
             this.showLoading();
             const response = await fetch(`/api/invoices.php?id=${id}`);
@@ -156,6 +226,17 @@ const detailModals = {
         if (modal && body) {
             modal.style.display = 'flex';
             document.body.style.overflow = 'hidden';
+
+            this.ensureModalHandlers();
+            
+            // Предотвращаем всплытие кликов из modal-container на overlay
+            const container = modal.querySelector('.modal-container');
+            if (container) {
+                container.onclick = (e) => {
+                    e.stopPropagation();
+                };
+            }
+            
             body.innerHTML = `
                 <div style="text-align: center; padding: 40px;">
                     <div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #007bff; border-radius: 50%; animation: spin 1s linear infinite;"></div>
@@ -334,6 +415,9 @@ const detailModals = {
         // Show modal
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
+        
+        // Ensure modal handlers are attached
+        this.ensureModalHandlers();
     },
 
     /**
@@ -399,6 +483,9 @@ const detailModals = {
 
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
+        
+        // Ensure modal handlers are attached
+        this.ensureModalHandlers();
     },
 
     /**
@@ -472,6 +559,9 @@ const detailModals = {
 
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
+        
+        // Ensure modal handlers are attached
+        this.ensureModalHandlers();
     },
 
     /**
@@ -545,6 +635,9 @@ const detailModals = {
 
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
+        
+        // Ensure modal handlers are attached
+        this.ensureModalHandlers();
     },
 
     /**
@@ -614,6 +707,9 @@ const detailModals = {
 
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
+        
+        // Ensure modal handlers are attached
+        this.ensureModalHandlers();
     },
 
     /**
@@ -689,6 +785,9 @@ const detailModals = {
 
         modal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
+        
+        // Ensure modal handlers are attached
+        this.ensureModalHandlers();
     },
 
     // Utility functions

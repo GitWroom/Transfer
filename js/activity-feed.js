@@ -15,6 +15,9 @@ class ActivityFeed {
         
         // Отображаем активности
         this.render();
+
+        // Сразу подтягиваем актуальную историю
+        this.fetchNewActivities();
         
         // Автообновление каждые 30 секунд
         setInterval(() => this.fetchNewActivities(), 30000);

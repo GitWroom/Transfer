@@ -5,6 +5,15 @@ require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/auth.php';
 requireLogin();
 
+// Anti-cache redirect for this module
+if (!defined('USERS_NO_REDIRECT') && !isset($_GET['nocache'])) {
+    $params = $_GET;
+    $params['nocache'] = time();
+    $query = http_build_query($params);
+    header('Location: ' . $_SERVER['PHP_SELF'] . ($query ? '?' . $query : ''));
+    exit();
+}
+
 // Проверяем права доступа - только администраторы
 if (!isAdmin()) {
     header("Location: index.php");
@@ -173,35 +182,31 @@ require_once __DIR__ . '/templates/sidebar.php';
 
     <!-- ACTIONS GRID -->
     <div class="actions-grid">
-        <div class="action-card" onclick="openModal('modal-create-user')">
-            <div class="action-icon"><i class="fas fa-user-plus"></i></div>
-            <div class="action-label">Добавить пользователя</div>
-        </div>
+        <button type="button" class="action-card" onclick="openModal('modal-create-user')">
+            <i class="fas fa-user-plus"></i> Добавить пользователя
+        </button>
 
-        <div class="action-card" onclick="exportUsers()">
-            <div class="action-icon"><i class="fas fa-download"></i></div>
-            <div class="action-label">Экспорт в CSV</div>
-        </div>
+        <button type="button" class="action-card" onclick="exportUsers()">
+            <i class="fas fa-download"></i> Экспорт в CSV
+        </button>
 
-        <div class="action-card" onclick="toggleFilters()">
-            <div class="action-icon"><i class="fas fa-filter"></i></div>
-            <div class="action-label">Фильтры</div>
-        </div>
+        <button type="button" class="action-card" onclick="toggleFilters()">
+            <i class="fas fa-filter"></i> Фильтры
+        </button>
 
-        <div class="action-card" onclick="location.reload()">
-            <div class="action-icon"><i class="fas fa-sync-alt"></i></div>
-            <div class="action-label">Обновить</div>
-        </div>
+        <button type="button" class="action-card" onclick="location.reload()">
+            <i class="fas fa-sync-alt"></i> Обновить
+        </button>
     </div>
 
     <!-- FILTERS SECTION -->
-    <div class="filters-section" id="usersFilters" style="margin: 2rem 0; padding: 1.5rem; background: var(--bg-secondary); border-radius: 8px; display: none;">
-        <h3 style="margin-top: 0; font-size: 16px; font-weight: 600;">Фильтры</h3>
-        <form method="GET" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
+    <div class="filters-section" id="usersFilters" style="display: none;">
+        <h3 class="filters-title">Фильтры</h3>
+        <form method="GET" class="filters-grid">
             <!-- Фильтр по роли -->
             <div>
-                <label style="display: block; font-size: 12px; font-weight: 500; margin-bottom: 0.5rem;">По роли</label>
-                <select name="role" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-primary); color: var(--text-primary);">
+                <label class="form-label" style="display: block; margin-bottom: 0.5rem;">По роли</label>
+                <select name="role" class="form-control">
                     <option value="">Все роли</option>
                     <option value="admin">Администратор</option>
                     <option value="manager">Менеджер</option>
@@ -212,8 +217,8 @@ require_once __DIR__ . '/templates/sidebar.php';
             
             <!-- Фильтр по статусу -->
             <div>
-                <label style="display: block; font-size: 12px; font-weight: 500; margin-bottom: 0.5rem;">По статусу</label>
-                <select name="status" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-primary); color: var(--text-primary);">
+                <label class="form-label" style="display: block; margin-bottom: 0.5rem;">По статусу</label>
+                <select name="status" class="form-control">
                     <option value="">Все</option>
                     <option value="active">Активные</option>
                     <option value="inactive">Неактивные</option>
@@ -222,42 +227,43 @@ require_once __DIR__ . '/templates/sidebar.php';
             
             <!-- Фильтр по имени -->
             <div>
-                <label style="display: block; font-size: 12px; font-weight: 500; margin-bottom: 0.5rem;">По имени</label>
-                <input type="text" name="name" placeholder="ФИО пользователя" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-primary); color: var(--text-primary);">
+                <label class="form-label" style="display: block; margin-bottom: 0.5rem;">По имени</label>
+                <input type="text" name="name" placeholder="ФИО пользователя" class="form-control">
             </div>
             
             <!-- Фильтр по email -->
             <div>
-                <label style="display: block; font-size: 12px; font-weight: 500; margin-bottom: 0.5rem;">По email</label>
-                <input type="email" name="email" placeholder="Email адрес" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-primary); color: var(--text-primary);">
+                <label class="form-label" style="display: block; margin-bottom: 0.5rem;">По email</label>
+                <input type="email" name="email" placeholder="Email адрес" class="form-control">
             </div>
             
             <!-- Кнопки -->
-            <div style="display: flex; gap: 0.5rem; align-items: flex-end;">
-                <button type="submit" style="padding: 0.5rem 1rem; background: var(--primary-color); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;">Применить</button>
-                <a href="users.php" style="padding: 0.5rem 1rem; background: var(--bg-tertiary); color: var(--text-primary); border: none; border-radius: 4px; cursor: pointer; text-decoration: none; font-weight: 500;">Сброс</a>
+            <div class="filters-actions">
+                <button type="submit" class="btn btn-primary">Применить</button>
+                <a href="users.php" class="btn btn-secondary">Сброс</a>
             </div>
         </form>
     </div>
 
     <!-- USERS TABLE -->
-    <div class="table-section" style="margin-top: 2rem;">
-        <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 1rem;">Список пользователей</h3>
-        
+    <div class="module-section">
+        <h3 class="table-header">Список пользователей</h3>
+
         <?php if (count($users) > 0): ?>
-        <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-                <thead>
-                    <tr style="background: var(--bg-tertiary); border-bottom: 1px solid var(--border-color);">
-                        <th style="padding: 0.75rem; text-align: left; font-weight: 600;">ФИО</th>
-                        <th style="padding: 0.75rem; text-align: left; font-weight: 600;">Email</th>
-                        <th style="padding: 0.75rem; text-align: left; font-weight: 600;">Роль</th>
-                        <th style="padding: 0.75rem; text-align: left; font-weight: 600;">Статус</th>
-                        <th style="padding: 0.75rem; text-align: left; font-weight: 600;">Компания</th>
-                        <th style="padding: 0.75rem; text-align: left; font-weight: 600;">Последний вход</th>
-                    </tr>
-                </thead>
-                <tbody id="users-table-body"></tbody>
+        <div class="table-wrapper">
+            <table class="table">
+            <thead>
+                <tr>
+                    <th>ФИО</th>
+                    <th>Email</th>
+                    <th>Роль</th>
+                    <th>Статус</th>
+                    <th>Компания</th>
+                    <th>Последний вход</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody id="users-table-body"></tbody>
             </table>
         </div>
         <?php else: ?>
@@ -291,13 +297,18 @@ if (tbody && Array.isArray(users)) {
         const lastLoginDt = toDate(user.last_login);
 
         tbody.innerHTML += `
-            <tr onclick="viewUserDetails(${user.id})" style="border-bottom: 1px solid var(--border-color); cursor: pointer;">
-                <td style="padding: 0.75rem;"><strong>${user.full_name || user.username || '-'}</strong></td>
-                <td style="padding: 0.75rem;">${user.email || '-'}</td>
-                <td style="padding: 0.75rem;"><span class="badge badge-${roleClass}">${roleText}</span></td>
-                <td style="padding: 0.75rem;"><span class="badge badge-${statusClass}">${statusText}</span></td>
-                <td style="padding: 0.75rem;">${user.company_name || '-'}</td>
-                <td style="padding: 0.75rem;">${lastLoginDt ? lastLoginDt.toLocaleString('ru-RU') : 'Никогда'}</td>
+            <tr onclick="viewUserDetails(${user.id})" style="cursor: pointer;">
+                <td><strong>${user.full_name || user.username || '-'}</strong></td>
+                <td>${user.email || '-'}</td>
+                <td><span class="badge badge-${roleClass}">${roleText}</span></td>
+                <td><span class="badge badge-${statusClass}">${statusText}</span></td>
+                <td>${user.company_name || '-'}</td>
+                <td>${lastLoginDt ? lastLoginDt.toLocaleString('ru-RU') : 'Никогда'}</td>
+                <td onclick="event.stopPropagation();">
+                    <button class="btn btn-sm btn-primary" onclick="viewUserDetails(${user.id}, event)" title="Просмотр">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </td>
             </tr>
         `;
     });
@@ -334,7 +345,7 @@ function showUserDetailModal(user) {
     const lastLoginDt = toDate(user.last_login);
 
     modal.innerHTML = `
-        <div style="background:white;width:90%;max-width:800px;max-height:90vh;overflow-y:auto;border-radius:8px;padding:30px;box-shadow:0 4px 20px rgba(0,0,0,0.3);">
+        <div class="user-detail-modal" style="background:white;width:90%;max-width:800px;max-height:90vh;overflow-y:auto;border-radius:8px;padding:30px;box-shadow:0 4px 20px rgba(0,0,0,0.3);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;border-bottom:2px solid #f0f0f0;padding-bottom:15px;">
                 <h2 style="margin:0;color:#333;font-size:24px;">${user.full_name || user.username}</h2>
                 <button onclick="document.getElementById('detail-modal-user-${user.id}').remove()" style="background:none;border:none;font-size:28px;cursor:pointer;color:#999;">×</button>
@@ -370,6 +381,10 @@ function showUserDetailModal(user) {
     `;
 
     document.body.appendChild(modal);
+    const inner = modal.querySelector('.user-detail-modal');
+    if (inner) {
+        inner.onclick = (e) => e.stopPropagation();
+    }
     modal.onclick = (e) => {
         if (e.target === modal) modal.remove();
     };
@@ -427,16 +442,15 @@ function showUserDetailModal(user) {
         const lastLoginDt = typeof toDate === 'function' ? toDate(user.last_login) : null;
 
         const row = document.createElement('tr');
-        row.style.borderBottom = '1px solid var(--border-color)';
         row.style.cursor = 'pointer';
         row.onclick = () => viewUserDetails(user.id);
         row.innerHTML = `
-            <td style="padding: 0.75rem;"><strong>${user.full_name || user.username || '-'}</strong></td>
-            <td style="padding: 0.75rem;">${user.email || '-'}</td>
-            <td style="padding: 0.75rem;"><span class="badge badge-${roleClass}">${roleText}</span></td>
-            <td style="padding: 0.75rem;"><span class="badge badge-${statusClass}">${statusText}</span></td>
-            <td style="padding: 0.75rem;">${user.company_name || '-'}</td>
-            <td style="padding: 0.75rem;">${lastLoginDt ? lastLoginDt.toLocaleString('ru-RU') : 'Никогда'}</td>
+            <td><strong>${user.full_name || user.username || '-'}</strong></td>
+            <td>${user.email || '-'}</td>
+            <td><span class="badge badge-${roleClass}">${roleText}</span></td>
+            <td><span class="badge badge-${statusClass}">${statusText}</span></td>
+            <td>${user.company_name || '-'}</td>
+            <td>${lastLoginDt ? lastLoginDt.toLocaleString('ru-RU') : 'Никогда'}</td>
         `;
 
         tbody.prepend(row);

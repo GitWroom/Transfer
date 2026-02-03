@@ -4,6 +4,21 @@
  */
 
 /* ========================================
+    TABLETS AND BELOW (<1024px)
+    ======================================== */
+
+@media (max-width: 1024px) {
+    .header-left .global-search {
+        margin-left: 12px !important;
+    }
+    
+    .header-left .global-search input {
+        width: 300px !important;
+        max-width: calc(100vw - 400px) !important;
+    }
+}
+
+/* ========================================
     MOBILE & TABLET (<1024px)
     ======================================== */
 
@@ -56,6 +71,11 @@
 }
 
 @media (max-width: 767px) {
+    /* Скрываем глобальный поиск на мобильных */
+    .global-search {
+        display: none !important;
+    }
+    
     .header-fullwidth {
         position: relative;
         padding-top: 0;

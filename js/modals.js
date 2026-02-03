@@ -233,8 +233,9 @@
     // Close topmost modal on Escape
     document.addEventListener('keydown', function (e) {
         if (e.key !== 'Escape') return;
+        // Don't close detail modal on Escape
         const topId = modalStack[modalStack.length - 1];
-        if (topId) {
+        if (topId && topId !== 'detail-modal') {
             window.closeModal(topId);
         }
     });

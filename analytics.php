@@ -134,61 +134,55 @@ require_once __DIR__ . '/templates/sidebar.php';
 
 <!-- Quick Actions -->
 <div class="actions-grid">
-    <div class="action-card" onclick="openModal('modal-create-report')">
-        <div class="action-icon"><i class="fas fa-plus"></i></div>
-        <div class="action-label">Создать отчет</div>
-    </div>
+    <button type="button" class="action-card" onclick="openModal('modal-create-report')">
+        <i class="fas fa-plus"></i> Создать отчет
+    </button>
 
-    <div class="action-card" onclick="showChart()">
-        <div class="action-icon"><i class="fas fa-chart-line"></i></div>
-        <div class="action-label">График</div>
-    </div>
+    <button type="button" class="action-card" onclick="showChart()">
+        <i class="fas fa-chart-line"></i> График
+    </button>
 
-    <div class="action-card" onclick="importData()">
-        <div class="action-icon"><i class="fas fa-download"></i></div>
-        <div class="action-label">Импорт</div>
-    </div>
+    <button type="button" class="action-card" onclick="importData()">
+        <i class="fas fa-download"></i> Импорт
+    </button>
 
-    <div class="action-card" onclick="exportData()">
-        <div class="action-icon"><i class="fas fa-upload"></i></div>
-        <div class="action-label">Экспорт</div>
-    </div>
+    <button type="button" class="action-card" onclick="location.reload()">
+        <i class="fas fa-sync-alt"></i> Обновить
+    </button>
 </div>
 
 <!-- График и данные -->
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
-    <!-- График заказов -->
-    <div class="table-container" style="padding: 0;">
-        <div style="padding: 16px; border-bottom: 1px solid var(--border-color);">
-            <h4 style="margin: 0; font-size: 16px; font-weight: 600;">Заказы по дням</h4>
+<div class="module-section">
+    <div class="split-grid">
+        <!-- График заказов -->
+        <div class="panel">
+            <div class="panel-header">
+                <h4 class="panel-title">Заказы по дням</h4>
+            </div>
+            <div style="padding: 20px;">
+                <canvas id="ordersChart" width="400" height="200"></canvas>
+            </div>
         </div>
-        <div style="padding: 20px;">
-            <canvas id="ordersChart" width="400" height="200"></canvas>
-        </div>
-    </div>
 
-    <!-- График доходов -->
-    <div class="table-container" style="padding: 0;">
-        <div style="padding: 16px; border-bottom: 1px solid var(--border-color);">
-            <h4 style="margin: 0; font-size: 16px; font-weight: 600;">Доходы по дням</h4>
-        </div>
-        <div style="padding: 20px;">
-            <canvas id="revenueChart" width="400" height="200"></canvas>
+        <!-- График доходов -->
+        <div class="panel">
+            <div class="panel-header">
+                <h4 class="panel-title">Доходы по дням</h4>
+            </div>
+            <div style="padding: 20px;">
+                <canvas id="revenueChart" width="400" height="200"></canvas>
+            </div>
         </div>
     </div>
 </div>
 
 <!-- Таблица данных -->
-<div class="table-container">
-    <div style="padding: 16px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between;">
-        <h4 style="margin: 0; font-size: 16px; font-weight: 600;">Статистика за 7 дней</h4>
+<div class="module-section panel">
+    <div class="panel-header" style="display: flex; align-items: center; justify-content: space-between;">
+        <h4 class="panel-title">Статистика за 7 дней</h4>
         <div style="display: flex; gap: 8px;">
-            <button class="btn btn-secondary" onclick="refreshAnalytics()" style="font-size: 12px; padding: 6px 12px;">
-                Обновить
-            </button>
-            <a href="?export=analytics" class="btn btn-primary" style="font-size: 12px; padding: 6px 12px;">
-                Экспорт
-            </a>
+            <button class="btn btn-secondary" onclick="refreshAnalytics()">Обновить</button>
+            <a href="?export=analytics" class="btn btn-primary">Экспорт</a>
         </div>
     </div>
 

@@ -226,7 +226,7 @@ if (tbody && Array.isArray(companies)) {
         const revenue = company.total_revenue ? parseFloat(company.total_revenue).toFixed(2) : '0.00';
 
         tbody.innerHTML += `
-            <tr onclick="detailModals.openCompany(${company.id})" style="cursor:pointer;">
+            <tr onclick="detailModals.openCompany(${company.id}, event)" style="cursor:pointer;">
                 <td><strong>${company.name || '-'}</strong></td>
                 <td>${company.contact_person || '-'}</td>
                 <td>${company.phone || '-'}</td>

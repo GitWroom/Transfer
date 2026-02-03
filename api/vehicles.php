@@ -43,6 +43,21 @@ try {
         
         $params = [];
         
+        // Поиск по тексту
+        $searchQuery = $_GET['search'] ?? null;
+        if ($searchQuery && strlen($searchQuery) >= 2) {
+            $searchLike = '%' . $searchQuery . '%';
+            $query .= " AND (
+                v.brand LIKE :search 
+                OR v.model LIKE :search
+                OR v.license_plate LIKE :search
+                OR v.vin LIKE :search
+                OR CONCAT(v.brand, ' ', v.model) LIKE :search
+                OR c.name LIKE :search
+            )";
+            $params[':search'] = $searchLike;
+        }
+        
         // Фильтрация по роли пользователя (только если есть сессия)
         $userRole = $_SESSION['user_role'] ?? null;
         $userId = $_SESSION['user_id'] ?? null;

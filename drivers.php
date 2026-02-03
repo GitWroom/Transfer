@@ -9,9 +9,7 @@ require_once __DIR__ . '/templates/header.php';
 require_once __DIR__ . '/templates/sidebar.php';
 ?>
 
-<main class="main-content">
-    <div class="content-wrapper">
-        <div class="module-header">
+<div class="module-header">
             <h1 class="module-title">Водители</h1>
             <p class="module-subtitle">Управление и аналитика водителей</p>
         </div>
@@ -40,22 +38,23 @@ require_once __DIR__ . '/templates/sidebar.php';
         </div>
 
         <div class="actions-grid">
-            <button class="action-card" onclick="openDriverForm()">
+            <button type="button" class="action-card" onclick="openDriverForm()">
                 <i class="fas fa-plus"></i> Новый водитель
             </button>
-            <button class="action-card" onclick="alert('TODO')">
+            <button type="button" class="action-card" onclick="alert('TODO')">
                 <i class="fas fa-download"></i> Экспорт
             </button>
-            <button class="action-card" onclick="alert('TODO')">
+            <button type="button" class="action-card" onclick="alert('TODO')">
                 <i class="fas fa-filter"></i> Фильтры
             </button>
-            <button class="action-card" onclick="alert('TODO')">
+            <button type="button" class="action-card" onclick="alert('TODO')">
                 <i class="fas fa-chart-bar"></i> Статистика
             </button>
         </div>
 
-        <table class="table">
-            <thead>
+        <div class="table-wrapper">
+            <table class="table">
+                <thead>
                 <tr>
                     <th><input type="checkbox" id="selectAll"></th>
                     <th>ФИО</th>
@@ -75,7 +74,6 @@ require_once __DIR__ . '/templates/sidebar.php';
             </tbody>
         </table>
     </div>
-</main>
 
 <!-- Модальное окно для просмотра водителя -->
 <div id="view-driver-modal" class="modal" style="display: none;">
@@ -274,7 +272,7 @@ function loadDrivers() {
                     }[item.status] || '<span class="badge">' + item.status + '</span>';
                     
                     const tr = `
-                        <tr onclick="detailModals.openDriver(${item.id})" style="cursor: pointer;">
+                        <tr onclick="detailModals.openDriver(${item.id}, event)" style="cursor: pointer;">
                             <td><input type="checkbox" value="${item.id}" onclick="event.stopPropagation();"></td>
                             <td>
                                 <div><strong>${item.full_name || item.name || '-'}</strong></div>
@@ -288,7 +286,7 @@ function loadDrivers() {
                             <td>${item.completed_applications || '0'}</td>
                             <td>${item.last_trip_date || '-'}</td>
                             <td onclick="event.stopPropagation();">
-                                <button class="btn btn-sm btn-primary" onclick="detailModals.openDriver(${item.id})" title="Просмотр">
+                                <button class="btn btn-sm btn-primary" onclick="detailModals.openDriver(${item.id}, event)" title="Просмотр">
                                     <i class="fas fa-eye"></i>
                                 </button>
                             </td>

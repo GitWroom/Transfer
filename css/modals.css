@@ -23,8 +23,11 @@
     height: 100%;
     background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(4px);
+    cursor: pointer;
+    z-index: 0;
 }
 
+/* Контейнер модалки получает события */
 .modal-container {
     position: relative;
     width: 90%;
@@ -37,6 +40,9 @@
     flex-direction: column;
     animation: slideUp 0.25s ease;
     overflow: hidden;
+    pointer-events: auto;
+    cursor: default;
+    z-index: 1;
 }
 
 .modal-container.modal-sm {

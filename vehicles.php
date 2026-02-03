@@ -9,9 +9,7 @@ require_once __DIR__ . '/templates/header.php';
 require_once __DIR__ . '/templates/sidebar.php';
 ?>
 
-<main class="main-content">
-    <div class="content-wrapper">
-        <div class="module-header">
+<div class="module-header">
             <h1 class="module-title">Машины</h1>
             <p class="module-subtitle">Управление автопарком и статусы</p>
         </div>
@@ -40,22 +38,24 @@ require_once __DIR__ . '/templates/sidebar.php';
         </div>
 
         <div class="actions-grid">
-            <button class="action-card" onclick="openVehicleForm()">
+            <button type="button" class="action-card" onclick="openVehicleForm()">
                 <i class="fas fa-plus"></i> Новая машина
             </button>
-            <button class="action-card" onclick="alert('TODO')">
+            <button type="button" class="action-card" onclick="alert('TODO')">
                 <i class="fas fa-download"></i> Экспорт
             </button>
-            <button class="action-card" onclick="alert('TODO')">
+            <button type="button" class="action-card" onclick="alert('TODO')">
                 <i class="fas fa-filter"></i> Фильтры
             </button>
-            <button class="action-card" onclick="alert('TODO')">
+            <button type="button" class="action-card" onclick="alert('TODO')">
                 <i class="fas fa-search"></i> Поиск
             </button>
         </div>
 
-        <table class="table">
-            <thead>
+        <div class="module-section">
+            <div class="table-wrapper">
+                <table class="table">
+                <thead>
                 <tr>
                     <th>Марка</th>
                     <th>Модель</th>
@@ -64,14 +64,15 @@ require_once __DIR__ . '/templates/sidebar.php';
                     <th>Вместимость</th>
                     <th>Водитель</th>
                     <th>Статус</th>
+                    <th>Действия</th>
                 </tr>
             </thead>
             <tbody id="tableBody">
-                <tr><td colspan="7" style="text-align: center;">Загрузка...</td></tr>
+                <tr><td colspan="8" style="text-align: center;">Загрузка...</td></tr>
             </tbody>
-        </table>
+            </table>
+        </div>
     </div>
-</main>
 
 <?php 
 require_once __DIR__ . '/templates/footer.php'; 
@@ -130,7 +131,7 @@ function loadVehicles() {
             if (filteredItems.length > 0) {
                 filteredItems.forEach(item => {
                     const tr = `
-                        <tr onclick="detailModals.openVehicle(${item.id})" style="cursor: pointer;">
+                        <tr onclick="detailModals.openVehicle(${item.id}, event)" style="cursor: pointer;">
                             <td>${item.brand || item.make || '-'}</td>
                             <td>${item.model || '-'}</td>
                             <td>${item.license_plate || '-'}</td>
@@ -138,12 +139,17 @@ function loadVehicles() {
                             <td>${item.passenger_seats || item.capacity || 4}</td>
                             <td>${item.driver_name || '-'}</td>
                             <td><span class="badge">${item.status}</span></td>
+                            <td onclick="event.stopPropagation();">
+                                <button class="btn btn-sm btn-primary" onclick="detailModals.openVehicle(${item.id}, event)" title="Просмотр">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </td>
                         </tr>
                     `;
                     tbody.innerHTML += tr;
                 });
             } else {
-                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">Нет машин с выбранным фильтром</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center;">Нет машин с выбранным фильтром</td></tr>';
             }
             
             document.getElementById('kpiTotal').textContent = stats.total;

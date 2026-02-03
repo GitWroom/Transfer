@@ -11,12 +11,12 @@ let charts = {};
 function init() {
     console.log('Инициализация приложения...');
     
-    checkAuth();
-    initCalendar();
-    loadActivityLog();
-    initSelects();
-    updateCorrectionBadge();
-    activateAllButtons();
+    // checkAuth(); // Функция определена только в driver-portal
+    // initCalendar();
+    // loadActivityLog();
+    // initSelects();
+    // updateCorrectionBadge();
+    // activateAllButtons();
     
     console.log('Инициализация завершена');
 }
@@ -238,7 +238,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         // Закрытие модальных окон при клике на фон
-        if (e.target.classList.contains('modal')) {
+        if (e.target.classList.contains('modal') && e.target.id !== 'detail-modal') {
             const modalId = e.target.id.replace('-modal', '');
             closeModal(modalId);
         }

@@ -27,6 +27,20 @@ try {
             
             $params = [];
             
+            // Поиск по тексту
+            $searchQuery = $_GET['search'] ?? null;
+            if ($searchQuery && strlen($searchQuery) >= 2) {
+                $searchLike = '%' . $searchQuery . '%';
+                $query .= " AND (
+                    d.full_name LIKE :search 
+                    OR d.phone LIKE :search
+                    OR d.license_number LIKE :search
+                    OR d.passport LIKE :search
+                    OR c.name LIKE :search
+                )";
+                $params[':search'] = $searchLike;
+            }
+            
             // Фильтрация по роли пользователя (только если есть сессия)
             $userRole = $_SESSION['user_role'] ?? null;
             $userId = $_SESSION['user_id'] ?? null;

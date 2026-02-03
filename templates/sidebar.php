@@ -77,5 +77,5 @@
     <!-- Основное содержимое -->
     <main class="main-content">
         <div class="content-wrapper">
-        <!-- PAGE CONTENT STARTS HERE -->
+            <!-- PAGE CONTENT STARTS HERE -->
 

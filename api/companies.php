@@ -19,7 +19,16 @@ function handleGetRequest($conn) {
         $role = $_SESSION['user_role'] ?? null;
         $userId = (int)($_SESSION['user_id'] ?? 0);
         
-        $sql = 'SELECT id, name, city, inn, is_customer FROM companies';
+        $sql = 'SELECT id, name, city, inn, is_customer FROM companies WHERE 1=1';
+        $params = [];
+        
+        // Поиск по тексту
+        $searchQuery = $_GET['search'] ?? null;
+        if ($searchQuery && strlen($searchQuery) >= 2) {
+            $searchLike = '%' . $searchQuery . '%';
+            $sql .= " AND (name LIKE :search OR city LIKE :search OR inn LIKE :search)";
+            $params[':search'] = $searchLike;
+        }
         
         // Apply ACL filtering based on user role (only if authenticated)
         if ($role === 'admin' || $role === null) {
@@ -28,25 +37,22 @@ function handleGetRequest($conn) {
             // Admin or unauthenticated users can see all companies
         } elseif ($role === 'manager' && $userId > 0) {
             // Manager can only see their own company
-            $sql .= " WHERE id = (SELECT company_id FROM users WHERE id = :userId)";
+            $sql .= " AND id = (SELECT company_id FROM users WHERE id = :userId)";
+            $params[':userId'] = $userId;
         } elseif ($userId > 0) {
             // Regular authenticated users can only see their own company
-            $sql .= " WHERE id = (SELECT company_id FROM users WHERE id = :userId)";
+            $sql .= " AND id = (SELECT company_id FROM users WHERE id = :userId)";
+            $params[':userId'] = $userId;
         }
         
         if ($onlyCustomers) {
-            $whereExists = ($role !== null && $role !== 'admin' && $userId > 0);
-            $sql .= $whereExists ? ' AND' : ' WHERE';
-            $sql .= ' is_customer = 1';
+            $sql .= ' AND is_customer = 1';
         }
         
         $sql .= ' ORDER BY name ASC LIMIT 500';
         
         $stmt = $conn->prepare($sql);
-        if ($role !== 'admin' && $role !== null && $userId > 0) {
-            $stmt->bindParam(':userId', $userId, PDO::PARAM_INT);
-        }
-        $stmt->execute();
+        $stmt->execute($params);
         $companies = $stmt->fetchAll();
 
         // Return data in the format expected by JavaScript

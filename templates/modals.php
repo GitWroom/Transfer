@@ -1153,7 +1153,7 @@
 
 <!-- УНИВЕРСАЛЬНОЕ МОДАЛЬНОЕ ОКНО ДЛЯ ДЕТАЛЕЙ -->
 <div id="detail-modal" class="modal fade" tabindex="-1" style="display: none;">
-    <div class="modal-overlay" onclick="detailModals.close()"></div>
+    <div class="modal-overlay"></div>
     <div class="modal-container modal-lg" style="max-width: 900px; width: 90%;">
         <div class="modal-header">
             <h5 class="modal-title" id="detail-modal-title">Детали</h5>

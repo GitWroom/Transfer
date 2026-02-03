@@ -597,7 +597,7 @@ class ApplicationsSystem {
         if (this.applications.length === 0) {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="7" style="text-align: center; padding: 40px; color: #666;">
+                    <td colspan="14" style="text-align: center; padding: 40px; color: #666;">
                         <div style="font-size: 48px; margin-bottom: 10px;">📋</div>
                         <div style="font-size: 16px; margin-bottom: 15px;">Нет заявок</div>
                         <button class="btn btn-primary" data-action="create-application" 
@@ -610,49 +610,28 @@ class ApplicationsSystem {
             return;
         }
 
-        tbody.innerHTML = this.applications.map(app => `
-            <tr>
-                <td>
-                    <div class="checkbox-container">
-                        <input type="checkbox" class="checkbox" onchange="applicationsSystem.toggleApplicationSelection(${app.id})">
-                    </div>
-                </td>
-                <td>
-                    <strong>${app.application_number}</strong>
-                    <div class="application-preview">
-                        <span class="application-preview-item">${app.customer_name}</span>
-                        <span class="application-preview-item">${app.customer_phone}</span>
-                    </div>
-                </td>
+        tbody.innerHTML = this.applications.map(app => {
+            const routeFrom = app.routes && app.routes.length > 0 ? app.routes[0].address || '-' : '-';
+            const routeTo = app.routes && app.routes.length > 1 ? app.routes[app.routes.length-1].address || '-' : '-';
+            const fromCity = app.routes && app.routes.length > 0 && app.routes[0].city ? app.routes[0].city : '-';
+            const toCity = app.routes && app.routes.length > 1 && app.routes[app.routes.length-1].city ? app.routes[app.routes.length-1].city : '-';
+
+            return `
+            <tr onclick="detailModals.openApplication(${app.id}, event)" style="cursor: pointer;">
+                <td>${app.application_number || '-'}</td>
                 <td>${this.formatDate(app.trip_date)}</td>
-                <td>
-                    <div style="font-weight: 500;">
-                        ${app.routes && app.routes.length >= 2 ? 
-                          app.routes[0].address + ' → ' + app.routes[app.routes.length-1].address : 
-                          'Маршрут не указан'}
-                    </div>
-                    <div class="application-preview">
-                        <span class="application-preview-item">${app.tariff || app.vehicle_class}</span>
-                        <span class="application-preview-item">${app.service_type}</span>
-                    </div>
-                </td>
-                <td>
-                    ${app.driver_id ? `
-                        <div style="font-weight: 500;">Водитель #${app.driver_id}</div>
-                        <div class="application-preview" style="color: #38a169;">✓ Назначен</div>
-                    ` : `
-                        <div class="application-preview" style="color: #e53e3e;">⏳ Не назначен</div>
-                    `}
-                </td>
-                <td>
-                    <span class="status status-${app.status}">
-                        ${this.getStatusText(app.status)}
-                    </span>
-                </td>
-                <td>
-                    <div style="font-weight: bold; color: #28a745;">${app.order_amount || 0} ₽</div>
-                </td>
-                <td>
+                <td>${fromCity}</td>
+                <td>${routeFrom}</td>
+                <td>${toCity}</td>
+                <td>${routeTo}</td>
+                <td>${app.customer_name || '-'}</td>
+                <td>${app.customer_phone || '-'}</td>
+                <td>${app.driver_id ? 'Водитель #' + app.driver_id : '-'}</td>
+                <td>${app.vehicle_id ? 'Авто #' + app.vehicle_id : '-'}</td>
+                <td style="font-weight: bold; color: #28a745;">${app.order_amount || 0} ₽</td>
+                <td>${app.service_type || '-'}</td>
+                <td><span class="status status-${app.status}">${this.getStatusText(app.status)}</span></td>
+                <td onclick="event.stopPropagation();">
                     <div style="display: flex; gap: 5px; flex-wrap: wrap;">
                         <button class="btn btn-small assign-driver-btn" data-app-id="${app.id}" 
                                 style="padding: 5px 10px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; font-size: 12px;">
@@ -669,7 +648,7 @@ class ApplicationsSystem {
                     </div>
                 </td>
             </tr>
-        `).join('');
+        `}).join('');
 
         console.log('✅ Таблица заявок отрисована');
     }

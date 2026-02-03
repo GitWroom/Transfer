@@ -136,38 +136,30 @@ require_once __DIR__ . '/templates/sidebar.php';
 
 <!-- Quick Actions -->
 <div class="actions-grid">
-    <div class="action-card" onclick="openModal('modal-create-billing')">
-        <div class="action-icon"><i class="fas fa-plus"></i></div>
-        <div class="action-label">Создать счет</div>
-    </div>
+    <button type="button" class="action-card" onclick="openModal('modal-create-billing')">
+        <i class="fas fa-plus"></i> Создать счет
+    </button>
 
-    <div class="action-card" onclick="processPayment()">
-        <div class="action-icon"><i class="fas fa-credit-card"></i></div>
-        <div class="action-label">Оплата</div>
-    </div>
+    <button type="button" class="action-card" onclick="processPayment()">
+        <i class="fas fa-credit-card"></i> Оплата
+    </button>
 
-    <div class="action-card" onclick="billingReport()">
-        <div class="action-icon"><i class="fas fa-chart-bar"></i></div>
-        <div class="action-label">Отчёт</div>
-    </div>
+    <button type="button" class="action-card" onclick="billingReport()">
+        <i class="fas fa-chart-bar"></i> Отчёт
+    </button>
 
-    <div class="action-card" onclick="exportBilling()">
-        <div class="action-icon"><i class="fas fa-file-export"></i></div>
-        <div class="action-label">Экспорт</div>
-    </div>
+    <button type="button" class="action-card" onclick="exportBilling()">
+        <i class="fas fa-file-export"></i> Экспорт
+    </button>
 </div>
 
 <!-- Таблица расчётов -->
-<div class="table-container">
-    <div style="padding: 16px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between;">
-        <h4 style="margin: 0; font-size: 16px; font-weight: 600;">Все счета</h4>
+<div class="module-section panel">
+    <div class="panel-header" style="display: flex; align-items: center; justify-content: space-between;">
+        <h4 class="panel-title">Все счета</h4>
         <div style="display: flex; gap: 8px;">
-            <button class="btn btn-secondary" onclick="clearBillingFilters()" style="font-size: 12px; padding: 6px 12px;">
-                Очистить фильтры
-            </button>
-            <a href="?export=billing" class="btn btn-primary" style="font-size: 12px; padding: 6px 12px;">
-                Экспорт
-            </a>
+            <button class="btn btn-secondary" onclick="clearBillingFilters()">Очистить фильтры</button>
+            <a href="?export=billing" class="btn btn-primary">Экспорт</a>
         </div>
     </div>
 
@@ -181,10 +173,10 @@ require_once __DIR__ . '/templates/sidebar.php';
             </button>
         </div>
     <?php else: ?>
-        <div class="table-responsive">
+        <div class="table-wrapper">
             <table class="table">
                 <thead>
-                    <tr>
+                    <tr class="table-header">
                         <th width="80">№</th>
                         <th>Клиент</th>
                         <th>Дата создания</th>
@@ -195,7 +187,7 @@ require_once __DIR__ . '/templates/sidebar.php';
                 </thead>
                 <tbody>
                     <?php foreach ($invoices as $invoice): ?>
-                        <tr onclick="detailModals.openInvoice(<?php echo $invoice['id']; ?>)" style="cursor: pointer;">
+                        <tr onclick="detailModals.openInvoice(<?php echo $invoice['id']; ?>, event)" style="cursor: pointer;">
                             <td>
                                 <strong><?php echo htmlspecialchars($invoice['application_number'] ?? $invoice['app_number'] ?? 'N/A'); ?></strong>
                             </td>

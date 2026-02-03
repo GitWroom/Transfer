@@ -9,9 +9,7 @@ require_once __DIR__ . '/templates/header.php';
 require_once __DIR__ . '/templates/sidebar.php';
 ?>
 
-<main class="main-content">
-    <div class="content-wrapper">
-        <div class="module-header">
+<div class="module-header">
             <h1 class="module-title">Главная</h1>
             <p class="module-subtitle">Рабочий стол - Обзор и управление</p>
         </div>
@@ -42,46 +40,46 @@ require_once __DIR__ . '/templates/sidebar.php';
 
         <!-- ACTIONS БЛОК -->
         <div class="actions-grid">
-            <button class="action-card" onclick="openModal('modal-create-application')">
-                <i class="fas fa-plus"></i> Создать заявку
+            <button type="button" class="action-card" onclick="openModal('modal-create-application')">
+                <i class="fas fa-file-alt"></i> Добавить заявку
             </button>
-            <button class="action-card" onclick="openModal('modal-create-driver')">
+            <button type="button" class="action-card" onclick="openModal('modal-create-driver')">
                 <i class="fas fa-user-plus"></i> Добавить водителя
             </button>
-            <button class="action-card" onclick="openModal('modal-create-vehicle')">
+            <button type="button" class="action-card" onclick="openModal('modal-create-vehicle')">
                 <i class="fas fa-car"></i> Добавить автомобиль
             </button>
             <?php if (isAdmin()): ?>
-            <button class="action-card" onclick="openModal('modal-create-user')">
+            <button type="button" class="action-card" onclick="openModal('modal-create-user')">
                 <i class="fas fa-user-shield"></i> Добавить пользователя
             </button>
             <?php endif; ?>
         </div>
 
         <!-- ТАБЛИЦА -->
-        <h3 style="margin-top: 2rem; margin-bottom: 1rem; font-size: 1.2rem;">Последние заявки</h3>
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>Номер</th>
-                    <th>Дата/Время</th>
-                    <th>Откуда</th>
-                    <th>Куда</th>
-                    <th>Заказчик</th>
-                    <th>Телефон</th>
-                    <th>Водитель</th>
-                    <th>Авто</th>
-                    <th>Сумма</th>
-                    <th>Доп. услуги</th>
-                    <th>Статус</th>
-                </tr>
-            </thead>
-            <tbody id="tableBody">
-                <tr><td colspan="11" style="text-align: center;">Загрузка...</td></tr>
-            </tbody>
-        </table>
-    </div>
-</main>
+        <h3 class="table-header">Последние заявки</h3>
+        <div class="table-wrapper">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Номер</th>
+                        <th>Дата/Время</th>
+                        <th>Откуда</th>
+                        <th>Куда</th>
+                        <th>Заказчик</th>
+                        <th>Телефон</th>
+                        <th>Водитель</th>
+                        <th>Авто</th>
+                        <th>Сумма</th>
+                        <th>Доп. услуги</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr><td colspan="11" style="text-align: center;">Загрузка...</td></tr>
+                </tbody>
+            </table>
+        </div>
 
 <?php 
 require_once __DIR__ . '/templates/footer.php'; 
@@ -132,7 +130,7 @@ function loadDashboardData(dateFilter = null) {
             data.items.forEach(item => {
                 const addServices = item.additional_services_sum || '0';
                 const tr = `
-                    <tr onclick="detailModals.openApplication(${item.id})" style="cursor: pointer; transition: background-color 0.2s;">
+                    <tr onclick="detailModals.openApplication(${item.id}, event)" style="cursor: pointer; transition: background-color 0.2s;">
                         <td><strong>${item.application_number || item.app_number || item.id}</strong></td>
                         <td>${new Date(item.trip_date).toLocaleString('ru-RU') || '-'}</td>
                         <td>${item.point_a_city || '-'}</td>
@@ -218,7 +216,7 @@ function filterByStatus(status) {
             filtered.forEach(item => {
                 const addServices = item.additional_services_sum || '0';
                 const tr = `
-                    <tr onclick="detailModals.openApplication(${item.id})" style="cursor: pointer; transition: background-color 0.2s;">
+                    <tr onclick="detailModals.openApplication(${item.id}, event)" style="cursor: pointer; transition: background-color 0.2s;">
                         <td><strong>${item.application_number || item.app_number || item.id}</strong></td>
                         <td>${new Date(item.trip_date).toLocaleString('ru-RU') || '-'}</td>
                         <td>${item.point_a_city || '-'}</td>

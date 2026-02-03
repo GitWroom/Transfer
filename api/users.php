@@ -29,7 +29,22 @@ function handleGetRequest($conn) {
             return;
         }
         
-        $stmt = $conn->query('SELECT id, username, full_name, role, is_active FROM users ORDER BY created_at DESC LIMIT 200');
+        // Базовый запрос
+        $query = 'SELECT id, username, full_name, email, phone, role, is_active FROM users WHERE 1=1';
+        $params = [];
+        
+        // Поиск по тексту
+        $searchQuery = $_GET['search'] ?? null;
+        if ($searchQuery && strlen($searchQuery) >= 2) {
+            $searchLike = '%' . $searchQuery . '%';
+            $query .= " AND (username LIKE :search OR full_name LIKE :search OR email LIKE :search OR phone LIKE :search)";
+            $params[':search'] = $searchLike;
+        }
+        
+        $query .= ' ORDER BY created_at DESC LIMIT 200';
+        
+        $stmt = $conn->prepare($query);
+        $stmt->execute($params);
         $users = $stmt->fetchAll();
 
         // Return data in the format expected by JavaScript
